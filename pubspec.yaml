@@ -1,7 +1,7 @@
 name: shufflemaster
-description: "Interactive Faro shuffle, card tracking, and Black Jack tools."
+description: "Explore perfect Faro shuffles, track cards, and play five-hand Black Jack."
 publish_to: 'none'
-version: 0.1.28+29
+version: 0.1.31+32
 
 environment:
   sdk: ^3.13.2
@@ -26,11 +26,5 @@ flutter:
   assets:
     - web/icons/icon-512.png
 
-
-
-
-
-
-
 msix_config:
-  msix_version: 0.1.28.29
+  msix_version: 0.1.31.32

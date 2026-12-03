@@ -1,6 +1,6 @@
 # Shuffle Master
 
-Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. Its card and shuffle tools work locally; only Contact and Inquiries need an internet connection. The configured release workflows build for Android, Web, and Windows.
+Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. It also includes an in-app Privacy tab carrying the StefanRonnkvist.com privacy policy and warranty. Its card and shuffle tools work locally; only Contact and Inquiries need an internet connection. The configured release workflows build for Android, Web, and Windows.
 
 ## Features
 
@@ -16,8 +16,9 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - Select from 10 card-back designs and retain the selection between sessions.
 - Use responsive layouts that adapt from phone-sized screens to tablets and desktops.
 - Build release packages for Android, Web, and Windows with the configured release workflows.
-- Scroll the tab bar horizontally on narrow windows or with large text scaling when all nine tabs do not fit.
+- Scroll the tab bar horizontally on narrow windows or with large text scaling when all ten tabs do not fit.
 - Contact the developer with your name, return email, question, and app diagnostics, or view inquiries filtered to this app; both Information views require internet access.
+- Read the in-app privacy policy and warranty, including the packages it covers and the warranty disclaimer.
 
 ## App Tabs
 
@@ -30,8 +31,9 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - **Black Jack:** Configure In (`1-52`), Out (`1-8`), or Binary (`1-51`), deal five player hands, and play each in turn with Hit or Stand. The dealer hits on 17 or less after all players finish.
 - **Information:** Two sub-tabs, **Contact** and **Inquiries**. Contact sends your name, email, question, and the displayed app diagnostics to the developer. Inquiries lists app-filtered submission details without names or email addresses. Both require an internet connection.
 - **Help:** Read in-app guidance for every feature.
+- **Privacy:** Read the StefanRonnkvist.com privacy policy and warranty: information collection, local-only data storage, information use and sharing, the projects the policy covers, and the warranty disclaimer.
 
-Tabs appear in the order above. The bar becomes horizontally scrollable when the widest label and active text scaling would overflow the available width, so every tab stays reachable.
+Tabs appear in the order above. When every tab fits, the bar fills the full width with equally sized tabs. It becomes horizontally scrollable only when the labels and their padding would overflow the available width, so every tab stays reachable in narrow windows or with large text sizes.
 
 ## Shuffle Behavior
 
@@ -110,16 +112,16 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.28+29`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format.
+The app version is `0.1.30+31`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.30.31` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
 
 ## Store Listing
 
 Google Play descriptions are maintained in the publishing-copy files:
 
-- `store_listing/google_play_short_synopsis.txt` — short description (80-character limit)
-- `store_listing/google_play_long_synopsis.txt` — full description (4,000-character limit)
+- `store_listing/google_play_short_description.txt` — short description (80-character limit)
+- `store_listing/google_play_full_description.txt` — full description (4,000-character limit)
 
-The long description covers every app tab and explains which features work offline versus which require an internet connection.
+The long description covers every app tab and explains which features work offline versus which require an internet connection. Run `./scripts/audit-docs.ps1` after changing the app so the README, store copy, and Help tab are checked against the source and reported as kept in step.
 
 ## Project Layout
 
@@ -131,6 +133,7 @@ The long description covers every app tab and explains which features work offli
 - `lib/features/binary_shuffle/` contains binary Faro sequence emulation.
 - `lib/features/black_jack/` contains the ordered-deck Black Jack table.
 - `lib/features/help/` contains in-app guidance.
+- `lib/features/privacy/` contains the in-app privacy policy and warranty.
 - `lib/shared/` contains shared card models, Faro logic, and presentation widgets.
 - `lib/features/information/` contains the top-level Information tab.
 - `lib/contact/` contains the reusable contact form and inquiry views.

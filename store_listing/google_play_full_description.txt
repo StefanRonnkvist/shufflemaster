@@ -27,7 +27,11 @@ CUSTOMIZE AND EXPLORE
 
 Browse the complete deck grouped by suit and choose from 10 card-back designs. Your selected design is remembered and used in the Faro Challenge and Black Jack views.
 
-The app has nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, and Help. Contact sends the name, return email, question, and displayed app diagnostics you submit to the developer. Inquiries downloads app-filtered submissions and displays app, version, series, content, and date/time, without names or email addresses. Both Information views require internet access. Help explains every tab.
+The app has ten tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, Help, and Privacy. Contact sends the name, return email, question, and displayed app diagnostics you submit to the developer. Inquiries downloads app-filtered submissions and displays app, version, series, content, and date/time, without names or email addresses. Both Information views require internet access. Help explains every tab, and Privacy shows the full StefanRonnkvist.com privacy policy and warranty.
+
+PRIVACY AT A GLANCE
+
+Everything you configure is stored locally on your device. The Privacy tab carries the full policy: what information is collected, how it is used and shared, the projects it covers, and the warranty disclaimer. No third-party services are used, and no information is collected by or shared with third parties.
 
 KEY FEATURES
 

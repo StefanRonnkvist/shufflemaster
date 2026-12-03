@@ -35,10 +35,11 @@ class HomeTabsPage extends StatelessWidget {
   final int selectedCardBackIndex;
   final ValueChanged<int> onCardBackSelected;
 
-  /// Whether all tabs would overflow [availableWidth] at equal widths.
+  /// Whether the tabs, laid out at their natural widths, no longer fit.
   ///
-  /// The estimate uses the widest localized label, active text scaling, and
-  /// the same horizontal padding assigned to each tab.
+  /// When they do fit, the bar fills the full width with equally sized tabs.
+  /// The estimate uses each localized label's own width, active text scaling,
+  /// and the same horizontal padding assigned to each tab.
   bool _shouldScrollTabs(BuildContext context, double availableWidth) {
     final textStyle =
         Theme.of(context).tabBarTheme.labelStyle ??
@@ -46,7 +47,7 @@ class HomeTabsPage extends StatelessWidget {
         const TextStyle(fontSize: 14);
     final textScaler = MediaQuery.textScalerOf(context);
     final textDirection = Directionality.of(context);
-    var widestLabel = 0.0;
+    var totalLabelWidth = 0.0;
 
     for (final label in _tabLabels) {
       final painter = TextPainter(
@@ -55,12 +56,12 @@ class HomeTabsPage extends StatelessWidget {
         textScaler: textScaler,
         maxLines: 1,
       )..layout();
-      widestLabel = widestLabel < painter.width ? painter.width : widestLabel;
+      totalLabelWidth += painter.width;
     }
 
     const horizontalLabelPadding = 32.0;
     return availableWidth <
-        (widestLabel + horizontalLabelPadding) * _tabLabels.length;
+        totalLabelWidth + horizontalLabelPadding * _tabLabels.length;
   }
 
   @override

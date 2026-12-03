@@ -101,9 +101,12 @@ class HelpPage extends StatelessWidget {
       icon: Icons.privacy_tip_outlined,
       title: 'Privacy',
       description:
-          'Read the StefanRonnkvist.com privacy policy and warranty. All data '
-          'is stored locally on your device, and no information is collected '
-          'by or shared with third parties.',
+          'Read the StefanRonnkvist.com privacy policy and warranty, covering '
+          'information collection, local-only data storage, how information is '
+          'used and shared, the projects the policy applies to, and the '
+          'warranty disclaimer. The tab works offline: all data is stored '
+          'locally on your device, no third-party services are used, and no '
+          'information is collected by or shared with third parties.',
     ),
   ];
 
@@ -131,12 +134,14 @@ class HelpPage extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     'Tap a tab to open it, swipe between pages, or scroll the '
-                    'top tab bar horizontally to reach hidden tabs. The bar '
-                    'scrolls when all ten tabs do not fit, such as in a narrow '
-                    'window or with large text sizes. Card, shuffle, challenge, '
-                    'and Black Jack features work locally. The Information tab '
-                    'has online Contact and Inquiries views that require an '
-                    'internet connection.',
+                    'top tab bar horizontally to reach hidden tabs. When every '
+                    'tab fits, the tabs share the full width equally; the bar '
+                    'scrolls only when all ten tabs and their padding do not '
+                    'fit, such as in a narrow window or with large text sizes. '
+                    'Card, shuffle, challenge, and Black Jack features work '
+                    'locally. The Information tab has online Contact and '
+                    'Inquiries views that require an internet connection, and '
+                    'the Privacy tab shows the full policy offline.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
