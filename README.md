@@ -110,7 +110,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.23+24`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format.
+The app version is `0.1.28+29`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format.
 
 ## Store Listing
 

@@ -31,17 +31,4 @@ The app has nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle,
 
 KEY FEATURES
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 Explore the structure behind perfect shuffles and put that knowledge into practice with Shuffle Master.

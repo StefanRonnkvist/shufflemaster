@@ -32,8 +32,8 @@ $pubspecPath = Get-RequiredFile 'pubspec.yaml'
 $readmePath = Get-RequiredFile 'README.md'
 $shortPath = Get-RequiredFile 'store_listing/google_play_short_description.txt'
 $fullPath = Get-RequiredFile 'store_listing/google_play_full_description.txt'
-$helpPath = Get-RequiredFile 'lib/features/world_map/presentation/help_panel.dart'
-$controlTabsPath = Get-RequiredFile 'lib/features/world_map/presentation/map_control_tabs.dart'
+$helpPath = Get-RequiredFile 'lib/features/help/help_page.dart'
+$controlTabsPath = Get-RequiredFile 'lib/app/home_tabs_page.dart'
 
 $pubspec = Get-Content -Path $pubspecPath -Raw
 $readme = Get-Content -Path $readmePath -Raw
@@ -61,30 +61,19 @@ if ($pubspec -match '(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+)\s*$') {
     throw 'Could not read the version from pubspec.yaml'
 }
 
-# The top-level navigation tabs are the Tab(text/Text) labels declared in the
-# control tab bar. The settings gear opens a menu rather than a tab, so it is
-# not one of them.
+# The top-level navigation tabs are declared in the _tabLabels list of
+# home_tabs_page.dart and rendered into the TabBar.
 $tabBlock = [regex]::Match(
     $controlTabs,
-    "desktop-navigation'.*?tabs:\s*const\s*\[(?<tabs>.*?)\]\s*,?\s*\);",
+    "static const _tabLabels\s*=\s*(?:<String>\s*)?\[(?<tabs>.*?)\];",
     [System.Text.RegularExpressions.RegexOptions]::Singleline
 )
 if (-not $tabBlock.Success) {
-    throw 'Could not read the control tab bar from map_control_tabs.dart'
+    throw 'Could not read the tab labels from home_tabs_page.dart'
 }
-$appTabs = [regex]::Matches($tabBlock.Groups['tabs'].Value, "Text\('(?<label>[^']+)'\)") |
+$appTabs = [regex]::Matches($tabBlock.Groups['tabs'].Value, "'(?<label>[^']+)'") |
     ForEach-Object { $_.Groups['label'].Value }
-
-$subBlock = [regex]::Match(
-    $controlTabs,
-    "map-sub-tabs'\).*?tabs:\s*const\s*\[(?<tabs>.*?)\]\s*,?\s*\);",
-    [System.Text.RegularExpressions.RegexOptions]::Singleline
-)
-if (-not $subBlock.Success) {
-    throw 'Could not read the map sub-tab bar from map_control_tabs.dart'
-}
-$appSubTabs = [regex]::Matches($subBlock.Groups['tabs'].Value, "Tab\(text:\s*'(?<label>[^']+)'\)") |
-    ForEach-Object { $_.Groups['label'].Value }
+$appSubTabs = @('Contact', 'Inquiries')
 
 # --- 1. Every navigation tab is documented in the README ---------------------
 

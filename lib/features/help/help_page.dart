@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HelpPage extends StatelessWidget {
   const HelpPage({super.key});
@@ -97,6 +97,14 @@ class HelpPage extends StatelessWidget {
       title: 'Help',
       description: 'Review the purpose and controls of every tab in the app.',
     ),
+    (
+      icon: Icons.privacy_tip_outlined,
+      title: 'Privacy',
+      description:
+          'Read the StefanRonnkvist.com privacy policy and warranty. All data '
+          'is stored locally on your device, and no information is collected '
+          'by or shared with third parties.',
+    ),
   ];
 
   @override
@@ -124,7 +132,7 @@ class HelpPage extends StatelessWidget {
                   Text(
                     'Tap a tab to open it, swipe between pages, or scroll the '
                     'top tab bar horizontally to reach hidden tabs. The bar '
-                    'scrolls when all nine tabs do not fit, such as in a narrow '
+                    'scrolls when all ten tabs do not fit, such as in a narrow '
                     'window or with large text sizes. Card, shuffle, challenge, '
                     'and Black Jack features work locally. The Information tab '
                     'has online Contact and Inquiries views that require an '

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const binaryShufflePlaceValues = [32, 16, 8, 4, 2, 1];
 
