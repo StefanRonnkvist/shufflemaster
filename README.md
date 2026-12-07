@@ -112,7 +112,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.30+31`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.30.31` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
+The app version is `0.1.31+32`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.31.32` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
 
 ## Store Listing
 
