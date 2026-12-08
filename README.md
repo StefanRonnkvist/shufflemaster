@@ -112,7 +112,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.31+32`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.31.32` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
+The app version is `0.1.33+34`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.33.34` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
 
 ## Store Listing
 
@@ -141,5 +141,4 @@ The long description covers every app tab and explains which features work offli
 - `test/features/` covers the Faro Challenge and Black Jack flows.
 - `test/shared/` contains focused tests for shared domain behavior.
 - `scripts/` contains maintenance, versioning, and release helpers.
-- `tool/` contains additional release automation.
 - `store_listing/` contains publishing copy for the app stores.

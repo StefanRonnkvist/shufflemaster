@@ -8,7 +8,7 @@ import '../features/faro/face_down_deck.dart';
 import '../features/faro/vertical_grouped_card_deck.dart';
 import '../features/help/help_page.dart';
 import '../features/information/information_page.dart';
-import '../features/privacy/privacy_kit.dart';
+import '../features/privacy/privacy_page.dart';
 import '../shared/card_table_surface.dart';
 import '../shared/cards/card_back.dart';
 
@@ -129,7 +129,7 @@ class HomeTabsPage extends StatelessWidget {
             ),
             const InformationPage(),
             const HelpPage(),
-            const PrivacyTab(),
+            const PrivacyPage(),
           ],
         ),
       ),

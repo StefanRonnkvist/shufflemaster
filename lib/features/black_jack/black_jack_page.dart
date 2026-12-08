@@ -6,6 +6,7 @@ import 'package:playing_cards/playing_cards.dart';
 
 import '../../shared/cards/card_back.dart';
 import '../../shared/deck/faro_shuffle.dart';
+import '../../shared/widgets/binary_shuffle_selectors.dart';
 import 'black_jack_state.dart';
 
 class BlackJackPage extends StatefulWidget {
@@ -248,7 +249,7 @@ class _BlackJackPageState extends State<BlackJackPage> {
     final value = int.tryParse(valueControllers[selectedMode]!.text) ?? 1;
 
     if (selectedMode == 'Binary') {
-      for (final placeValue in const [32, 16, 8, 4, 2, 1]) {
+      for (final placeValue in binaryShufflePlaceValues) {
         if (placeValue <= value) {
           cards = faroShuffle(cards, isInShuffle: value & placeValue != 0);
         }

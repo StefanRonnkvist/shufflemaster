@@ -101,12 +101,17 @@ class _SubmissionsCsvCardsViewState extends State<SubmissionsCsvCardsView> {
         .toList(growable: false);
 
     final PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    final String currentApp = packageInfo.packageName.trim().toLowerCase();
+    final String detectedApp = packageInfo.packageName.trim().toLowerCase();
+    final String currentApp = detectedApp.isNotEmpty
+        ? detectedApp
+        : 'com.stefanronnkvist.paid.shufflemaster';
 
     final List<List<String>> filteredRows = normalizedRows
         .where((List<String> row) {
           final String appValue = row[_appColumnIndex].trim().toLowerCase();
-          return appValue == currentApp;
+          return appValue == currentApp ||
+              appValue == 'shufflemaster' ||
+              appValue == 'shuffle master';
         })
         .toList(growable: false);
 

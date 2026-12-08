@@ -1,11 +1,11 @@
 {
-    "name": "shufflemaster",
-    "short_name": "shufflemaster",
+    "name": "Shuffle Master",
+    "short_name": "Shuffle Master",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#185C3A",
+    "theme_color": "#8F1D24",
+    "description": "Explore perfect Faro shuffles, track cards, simulate binary shuffle sequences, and play five-hand Black Jack.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
       "icons": [

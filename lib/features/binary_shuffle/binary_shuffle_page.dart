@@ -248,8 +248,6 @@ class _BinaryShufflePageState extends State<BinaryShufflePage> {
   }
 
   Future<void> _emulate() async {
-    const placeValues = [32, 16, 8, 4, 2, 1];
-
     setState(() {
       cards = standardFiftyTwoCardDeck();
       processingValue = null;
@@ -257,7 +255,7 @@ class _BinaryShufflePageState extends State<BinaryShufflePage> {
     });
     await Future<void>.delayed(const Duration(milliseconds: 800));
 
-    for (final value in placeValues) {
+    for (final value in binaryShufflePlaceValues) {
       if (!mounted) return;
       final isIgnored = enteredValue == 0 || value > enteredValue;
       final isInShuffle = enteredValue & value != 0;

@@ -39,23 +39,42 @@ class _VerticalGroupedCardDeckState extends State<VerticalGroupedCardDeck> {
     setState(() {
       cards = shuffledCards;
       shuffleCount = _isInitialOrder(shuffledCards) ? 0 : shuffleCount + 1;
-      shuffleMessage =
-          widget.secondHalfFirst && shuffleCount >= 1 && shuffleCount <= 25
-          ? 'The deck begins to separate. Noticeable clusters of original order are broken apart.'
-          : widget.secondHalfFirst && shuffleCount == 26
-          ? 'At the halfway point, the deck reaches a state of maximum apparent randomness. To a human observer, the deck appears thoroughly mixed.'
-          : widget.secondHalfFirst && shuffleCount >= 27 && shuffleCount <= 50
-          ? 'The mathematical symmetry begins to reverse the visual chaos. Cards rapidly realign into predictable intervals.'
-          : widget.secondHalfFirst && shuffleCount == 51
-          ? 'The inversion is complete. The deck instantly snaps back into its precise, original order.'
-          : switch (shuffleCount) {
-              0 => 'The inversion is complete. The deck instantly snaps back into its precise, original order.',
-              >= 1 && <= 3 => 'The deck begins to separate. Noticeable clusters of original order are broken apart.',
-              4 => 'At the halfway point, the deck reaches a state of maximum apparent randomness. To a human observer, the deck appears thoroughly mixed.',
-              >= 5 && <= 7 => 'The mathematical symmetry begins to reverse the visual chaos. Cards rapidly realign into predictable intervals.',
-              _ => 'Shuffles: $shuffleCount',
-            };
+      shuffleMessage = _getShuffleMessage(
+        shuffleCount,
+        isInShuffle: widget.secondHalfFirst,
+      );
     });
+  }
+
+  /// Describes notable stages across the Faro cycle.
+  String _getShuffleMessage(int count, {required bool isInShuffle}) {
+    if (isInShuffle) {
+      return switch (count) {
+        0 || 52 =>
+          'The inversion is complete. The deck instantly snaps back into its precise, original order.',
+        >= 1 && <= 25 =>
+          'The deck begins to separate. Noticeable clusters of original order are broken apart.',
+        26 =>
+          'At the halfway point, the deck reaches a state of maximum apparent randomness. To a human observer, the deck appears thoroughly mixed.',
+        >= 27 && <= 50 =>
+          'The mathematical symmetry begins to reverse the visual chaos. Cards rapidly realign into predictable intervals.',
+        51 =>
+          'The inversion is complete. The deck instantly snaps back into its precise, original order.',
+        _ => 'Shuffles: $count',
+      };
+    }
+
+    return switch (count) {
+      0 || 8 =>
+        'The inversion is complete. The deck instantly snaps back into its precise, original order.',
+      >= 1 && <= 3 =>
+        'The deck begins to separate. Noticeable clusters of original order are broken apart.',
+      4 =>
+        'At the halfway point, the deck reaches a state of maximum apparent randomness. To a human observer, the deck appears thoroughly mixed.',
+      >= 5 && <= 7 =>
+        'The mathematical symmetry begins to reverse the visual chaos. Cards rapidly realign into predictable intervals.',
+      _ => 'Shuffles: $count',
+    };
   }
 
   /// Starts or stops one-second automatic shuffles.
@@ -87,13 +106,15 @@ class _VerticalGroupedCardDeckState extends State<VerticalGroupedCardDeck> {
   /// Whether [shuffledCards] matches the standard deck by suit and value.
   bool _isInitialOrder(List<PlayingCard> shuffledCards) {
     final initialCards = standardFiftyTwoCardDeck();
+    if (shuffledCards.length != initialCards.length) return false;
 
-    return List.generate(
-      initialCards.length,
-      (index) =>
-          shuffledCards[index].suit == initialCards[index].suit &&
-          shuffledCards[index].value == initialCards[index].value,
-    ).every((matches) => matches);
+    for (var index = 0; index < initialCards.length; index++) {
+      if (shuffledCards[index].suit != initialCards[index].suit ||
+          shuffledCards[index].value != initialCards[index].value) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /// Restores the standard deck and invalidates any automatic shuffle loop.

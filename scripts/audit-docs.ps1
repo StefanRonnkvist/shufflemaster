@@ -5,7 +5,7 @@ param(
 # Audits the user-facing documentation against the app it describes:
 #   store_listing/google_play_short_description.txt
 #   store_listing/google_play_full_description.txt
-#   lib/features/world_map/presentation/help_panel.dart  (the in-app Help tab)
+#   lib/features/help/help_page.dart  (the in-app Help tab)
 #   README.md
 #
 # The facts are read out of the source so the docs can never quietly drift from
@@ -187,7 +187,7 @@ if (-not (Test-Path $reportDirectory)) {
     New-Item -ItemType Directory -Path $reportDirectory -Force | Out-Null
 }
 $report = @(
-    "Airline Investor documentation audit"
+    "Shuffle Master documentation audit"
     "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
     "App version: $appVersion"
     ''

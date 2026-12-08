@@ -147,11 +147,19 @@ class _ContactPageState extends State<ContactPage> {
         return;
       }
 
+      final resolvedPackage = packageInfo.packageName.trim().isNotEmpty
+          ? packageInfo.packageName.trim()
+          : 'com.stefanronnkvist.paid.shufflemaster';
+
       setState(() {
-        _packageName = packageInfo.packageName;
-        _appVersion = packageInfo.version;
-        _buildNumber = packageInfo.buildNumber;
-        _packageController.text = packageInfo.packageName;
+        _packageName = resolvedPackage;
+        _appVersion = packageInfo.version.trim().isNotEmpty
+            ? packageInfo.version.trim()
+            : '0.1.33';
+        _buildNumber = packageInfo.buildNumber.trim().isNotEmpty
+            ? packageInfo.buildNumber.trim()
+            : '34';
+        _packageController.text = resolvedPackage;
         _packageDetectionFailed = false;
       });
     } catch (error) {

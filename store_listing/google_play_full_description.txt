@@ -1,38 +1,41 @@
-Shuffle Master is an interactive card tool for exploring a standard 52-card deck, understanding perfect Faro shuffles, following binary shuffle sequences, predicting card positions, and playing five-hand Black Jack with Faro-ordered decks.
+Shuffle Master is an interactive deck exploration tool for understanding perfect Faro shuffles, simulating binary shuffle sequences, predicting card positions, and playing five-hand Black Jack with mathematically ordered decks.
 
-A perfect Faro shuffle is deterministic: it rearranges the two equal halves in a precise interlacing pattern rather than randomly mixing the cards. Shuffle Master makes those permutations visible and lets you follow how cards move through the deck. Card and shuffle tools work locally; Contact and Inquiries are online features that require an internet connection.
+A perfect Faro shuffle is deterministic: it splits a 52-card deck into equal halves and interlaces them in a precise pattern rather than mixing them randomly. Shuffle Master visualizes these permutations step by step. Card tools work completely offline; only Contact and Inquiries need an internet connection.
 
 VISUALIZE PERFECT FARO SHUFFLES
 
-Step through both major Faro methods:
+Explore both fundamental Faro techniques:
+- Out-Faro: Keeps original top and bottom cards in place; completes its cycle in 8 shuffles.
+- In-Faro: Interlaces with the lower half leading, moving the top card to position 2; completes its cycle in 52 shuffles.
 
-- Out-Faro, where the original top card stays on top
-- In-Faro, where the first card from the lower half moves to the top
-
-Advance one shuffle at a time, run the sequence automatically, follow the shuffle counter, or reset the deck. Automatic runs stop on their own when the cycle completes. Animated movement and cycle messages make each change easier to track, and the in-Faro view narrates how a mixed-looking deck gradually realigns and snaps back to its original order. A standard deck completes an out-Faro cycle in 8 shuffles and an in-Faro cycle in 52.
+Advance manually or run shuffles automatically at 1-second intervals. Animated card motions and real-time cycle narration guide you through key phases—from initial separation through maximum apparent disorder at shuffle 26 to the final snap-back.
 
 LEARN BINARY SHUFFLE SEQUENCES
 
-Enter a value from 0 to 51 and see its six binary places translated into a sequence of perfect Faro shuffles. Each processed 0 bit applies an out-shuffle, each 1 bit applies an in-shuffle, and higher unused places are ignored. Emulate the sequence to watch the original top card move through the deck step by step; a value of 0 leaves the deck unchanged.
+Enter values from 0 to 51 to see six-bit binary sequences translated into Faro shuffles (0 for out-shuffle, 1 for in-shuffle; higher unused places are ignored). Use the Emulate mode to watch the top card's deterministic journey through the deck.
 
 TAKE THE FARO CHALLENGE
 
-Choose Out, In, or Binary. Set 1 to 8 out-shuffles, 1 to 52 in-shuffles, or choose a binary sequence from 1 to 51. The resulting deck stays face down so you can predict a card's location at one of the 52 numbered positions, then tap any position to reveal or hide the card and check your answer. Changing the mode or shuffle value clears revealed cards.
+Select Out (1-8), In (1-52), or Binary (1-51) shuffles. Predict where any card will land across 52 numbered positions, then tap cards to reveal or hide them and test your shuffle recall.
 
-DEAL AN ORDERED BLACK JACK TABLE
+ORDERED FIVE-HAND BLACK JACK
 
-Choose In (1-52), Out (1-8), or Binary (1-51) to build the ordered deck, then tap Deal to give two cards to each of five players and the dealer. Play the highlighted hand with Hit or Stand; a bust or 21 ends that turn automatically. After all five players finish, the dealer hits on 17 or less unless every player busted. Non-busted player hands are marked Win, Lose, or Push. Continue deals another round when at least 12 cards remain; Shuffle rebuilds the selected order and clears the round. Your game progress and settings are saved locally and restored when you return.
+Configure an In (1-52), Out (1-8), or Binary (1-51) deck, then deal two cards each to five players and the dealer. Play each hand with Hit or Stand. The dealer hits on 17 or less unless all players bust. Continue rounds while 12 or more cards remain, or reshuffle at any time. Game state is saved automatically.
 
 CUSTOMIZE AND EXPLORE
 
-Browse the complete deck grouped by suit and choose from 10 card-back designs. Your selected design is remembered and used in the Faro Challenge and Black Jack views.
+Browse the full 52-card deck grouped by suit, and choose from 10 distinct card-back designs that persist across sessions.
 
-The app has ten tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, Help, and Privacy. Contact sends the name, return email, question, and displayed app diagnostics you submit to the developer. Inquiries downloads app-filtered submissions and displays app, version, series, content, and date/time, without names or email addresses. Both Information views require internet access. Help explains every tab, and Privacy shows the full StefanRonnkvist.com privacy policy and warranty.
+NAVIGATION AND ONLINE TOOLS
 
-PRIVACY AT A GLANCE
-
-Everything you configure is stored locally on your device. The Privacy tab carries the full policy: what information is collected, how it is used and shared, the projects it covers, and the warranty disclaimer. No third-party services are used, and no information is collected by or shared with third parties.
+Ten dedicated tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, Help, and Privacy. Contact allows sending questions and diagnostics to the developer; Inquiries lists filtered submissions without personal details. Help provides full guidance, and Privacy details offline data practices.
 
 KEY FEATURES
 
-Explore the structure behind perfect shuffles and put that knowledge into practice with Shuffle Master.
+- 10 tabs covering exploration, simulation, games, and guidance
+- Out-Faro (8 shuffles) and In-Faro (52 shuffles) with auto-play and phase narration
+- 6-bit binary sequence emulation with card tracking
+- Interactive 52-card position challenge
+- 5-hand Black Jack with persistent state and dealer logic
+- 10 selectable card backs
+- Built-in Help and local-only Privacy policy

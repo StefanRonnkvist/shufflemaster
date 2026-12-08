@@ -56,7 +56,7 @@ const defaultAppDisplayName = 'Shuffle Master';
 const defaultAppPackageName = 'com.stefanronnkvist.paid.shufflemaster';
 
 /// Default version number for this app.
-const defaultVersionNumber = '0.1.31+32';
+const defaultVersionNumber = '0.1.33+34';
 
 /// Checks whether [name] is a full reverse-DNS package name (e.g.
 /// `com.stefanronnkvist.paid.shufflemaster`). A short name without dots (such
@@ -440,12 +440,44 @@ Future<ProjectEntry> fetchCurrentAppData({http.Client? client}) async {
   }
 }
 
+/// Default projects covered by the policy, available offline and when network fails.
+const defaultProjectsList = <ProjectEntry>[
+  ProjectEntry(
+    developer: defaultAppDeveloper,
+    appName: defaultAppDisplayName,
+    packageName: defaultAppPackageName,
+    buildDate: '12/08/2026',
+    versionNumber: defaultVersionNumber,
+  ),
+  ProjectEntry(
+    developer: defaultAppDeveloper,
+    appName: 'Airline Investor',
+    packageName: 'com.stefanronnkvist.paid.airlineinvestor',
+    buildDate: '04/01/2026',
+  ),
+  ProjectEntry(
+    developer: defaultAppDeveloper,
+    appName: 'Grammar Study',
+    packageName: 'com.stefanronnkvist.paid.grammarstudy',
+    buildDate: '04/01/2026',
+  ),
+  ProjectEntry(
+    developer: defaultAppDeveloper,
+    appName: 'Number Pick',
+    packageName: 'com.stefanronnkvist.paid.numberpick',
+    buildDate: '04/01/2026',
+  ),
+];
+
 /// Parses CSV [bytes] into [ProjectEntry] rows.
 ///
 /// Columns are located by header name (`developer`, `app_name`, `package_name`,
 /// `build_date`) so a reordered export still works. Unknown columns are ignored.
 List<ProjectEntry> parseProjectsCsv(List<int> bytes) {
-  final text = utf8.decode(bytes, allowMalformed: true);
+  var text = utf8.decode(bytes, allowMalformed: true);
+  if (text.startsWith('\uFEFF')) {
+    text = text.substring(1);
+  }
   final rows = parseCsv(
     text,
   ).where((row) => row.any((c) => c.trim().isNotEmpty));
@@ -820,11 +852,25 @@ class _ProjectsSectionState extends State<_ProjectsSection> {
   @override
   void initState() {
     super.initState();
-    _projects = fetchProjects(client: widget.client ?? PrivacyKit.client);
+    _projects = _fetchProjectsWithFallback();
+  }
+
+  Future<List<ProjectEntry>> _fetchProjectsWithFallback() async {
+    try {
+      final list = await fetchProjects(
+        client: widget.client ?? PrivacyKit.client,
+      );
+      if (list.isNotEmpty) {
+        return list;
+      }
+    } catch (_) {
+      // Fall back to bundled projects if network request fails.
+    }
+    return defaultProjectsList;
   }
 
   void _retry() {
-    setState(() => _projects = fetchProjects(client: widget.client ?? PrivacyKit.client));
+    setState(() => _projects = _fetchProjectsWithFallback());
   }
 
   @override
