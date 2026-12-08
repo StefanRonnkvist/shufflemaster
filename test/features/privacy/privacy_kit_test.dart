@@ -22,8 +22,8 @@ void main() {
       expect(appDeveloper, equals('Stefan Ronnkvist'));
       expect(appDisplayName, equals('Shuffle Master'));
       expect(appPackageName, equals('com.stefanronnkvist.paid.shufflemaster'));
-      expect(versionNumber, equals('0.1.33+34'));
-      expect(appVersion, equals('0.1.33+34'));
+      expect(versionNumber, equals('0.1.34+35'));
+      expect(appVersion, equals('0.1.34+35'));
       expect(privacyPolicyEffectiveDate, matches(r'^\d{2}/\d{2}/\d{4}$'));
       expect(appBuildDate, equals(privacyPolicyEffectiveDate));
     });
@@ -70,7 +70,7 @@ void main() {
           appPackageName,
           equals('com.stefanronnkvist.paid.shufflemaster'),
         );
-        expect(versionNumber, equals('0.1.33+34'));
+        expect(versionNumber, equals('0.1.34+35'));
       },
     );
 
@@ -314,3 +314,4 @@ void main() {
     });
   });
 }
+

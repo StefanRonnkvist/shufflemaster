@@ -88,6 +88,29 @@ $androidVersionName = "$major.$minor.$newPatch"
 $androidVersionCode = $build
 $msixVersion = "$major.$minor.$newPatch.$build"
 
+$privacyKitPath = Join-Path $root 'lib/features/privacy/privacy_kit.dart'
+if (Test-Path $privacyKitPath) {
+    $privacyKit = Get-Content -Path $privacyKitPath -Raw
+    $privacyKit = $privacyKit -replace "const defaultVersionNumber = '[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+';", "const defaultVersionNumber = '$major.$minor.$newPatch+$build';"
+    Set-Content -Path $privacyKitPath -Value $privacyKit
+}
+
+$privacyTestPath = Join-Path $root 'test/features/privacy/privacy_kit_test.dart'
+if (Test-Path $privacyTestPath) {
+    $privacyTest = Get-Content -Path $privacyTestPath -Raw
+    $privacyTest = $privacyTest -replace "expect\(versionNumber, equals\('[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+'\)\);", "expect(versionNumber, equals('$major.$minor.$newPatch+$build'));"
+    $privacyTest = $privacyTest -replace "expect\(appVersion, equals\('[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+'\)\);", "expect(appVersion, equals('$major.$minor.$newPatch+$build'));"
+    Set-Content -Path $privacyTestPath -Value $privacyTest
+}
+
+$readmePath = Join-Path $root 'README.md'
+if (Test-Path $readmePath) {
+    $readme = Get-Content -Path $readmePath -Raw
+    $readme = $readme -replace 'The app version is `[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+`', "The app version is ``$major.$minor.$newPatch+$build``"
+    $readme = $readme -replace 'follows the `[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+` form', "follows the ``$msixVersion`` form"
+    Set-Content -Path $readmePath -Value $readme
+}
+
 Write-Host "Flutter version: $androidVersionName+$androidVersionCode"
 Write-Host "Android versionName: $androidVersionName"
 Write-Host "Android versionCode: $androidVersionCode"
@@ -98,7 +121,7 @@ if (-not $NoGit) {
     if ($LASTEXITCODE -eq 0 -and $gitRoot) {
         $gitStatus = git -C $root status --short
         if ($gitStatus) {
-            git -C $root add pubspec.yaml android/local.properties
+            git -C $root add pubspec.yaml android/local.properties lib/features/privacy/privacy_kit.dart test/features/privacy/privacy_kit_test.dart README.md
             if ($LASTEXITCODE -eq 0) {
                 git -C $root commit -m "Bump app version to $major.$minor.$newPatch+$build" --no-verify
             }

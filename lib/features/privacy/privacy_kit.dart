@@ -56,7 +56,7 @@ const defaultAppDisplayName = 'Shuffle Master';
 const defaultAppPackageName = 'com.stefanronnkvist.paid.shufflemaster';
 
 /// Default version number for this app.
-const defaultVersionNumber = '0.1.33+34';
+const defaultVersionNumber = '0.1.34+35';
 
 /// Checks whether [name] is a full reverse-DNS package name (e.g.
 /// `com.stefanronnkvist.paid.shufflemaster`). A short name without dots (such
@@ -1128,3 +1128,4 @@ class _PrivacyHomeScreen extends StatelessWidget {
     );
   }
 }
+
