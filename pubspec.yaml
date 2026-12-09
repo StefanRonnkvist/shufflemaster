@@ -1,7 +1,7 @@
 name: shufflemaster
-description: "Explore perfect Faro shuffles, track cards, simulate binary shuffle sequences, and play five-hand Black Jack."
+description: "Explore a 52-card deck, simulate perfect Faro shuffles, predict card positions, and play five-hand Black Jack."
 publish_to: 'none'
-version: 0.1.34+35
+version: 0.1.37+38
 
 environment:
   sdk: ^3.13.2
@@ -28,4 +28,4 @@ flutter:
     - web/icons/icon-512.png
 
 msix_config:
-  msix_version: 0.1.34.35
+  msix_version: 0.1.37.38

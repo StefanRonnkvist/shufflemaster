@@ -50,25 +50,24 @@ import 'package:package_info_plus/package_info_plus.dart';
 const defaultAppDeveloper = 'Stefan Ronnkvist';
 
 /// Default display name for this app.
-const defaultAppDisplayName = 'Shuffle Master';
+const defaultAppDisplayName = 'Poker Player';
 
 /// Default full package name for this app.
-const defaultAppPackageName = 'com.stefanronnkvist.paid.shufflemaster';
+const defaultAppPackageName = 'com.stefanronnkvist.paid.playpoker';
 
 /// Default version number for this app.
-const defaultVersionNumber = '0.1.34+35';
+const defaultVersionNumber = '0.1.45';
 
 /// Checks whether [name] is a full reverse-DNS package name (e.g.
-/// `com.stefanronnkvist.paid.shufflemaster`). A short name without dots (such
-/// as `shufflemaster`) or a placeholder template prefix (`com.example`) is
+/// `com.stefanronnkvist.paid.playpoker`). A short name without dots (such
+/// as `playpoker`) or a placeholder template prefix (`com.example`) is
 /// not a full package name.
 bool isFullPackageName(String name) {
   final trimmed = name.trim();
   if (trimmed.isEmpty || !trimmed.contains('.')) return false;
-  if (trimmed == 'com.example.grammarstudy' ||
+  if (trimmed == 'com.example.playpoker' ||
+      trimmed == 'com.example.grammarstudy' ||
       trimmed == 'com.example.airlineinvestor' ||
-      trimmed == 'com.example.numberpick' ||
-      trimmed == 'com.example.shufflemaster' ||
       trimmed.startsWith('com.example.')) {
     return false;
   }
@@ -86,6 +85,10 @@ const _envDeveloper = String.fromEnvironment('DEVELOPER');
 const _envAppName = String.fromEnvironment('APP_NAME');
 const _envPackageName = String.fromEnvironment('PACKAGE_NAME');
 const _envBuildDate = String.fromEnvironment('BUILD_DATE');
+const privacyPolicyTextUrl = String.fromEnvironment(
+  'PRIVACY_TEXT_URL',
+  defaultValue: 'https://stefanronnkvist.com/privacy%20text.txt',
+);
 const _envVersionNumber = String.fromEnvironment('VERSION_NUMBER');
 const _envVersion = String.fromEnvironment('VERSION');
 const _envAppVersion = String.fromEnvironment('APP_VERSION');
@@ -273,7 +276,6 @@ Future<void> capturePrivacyVariables({
 
 /// Resets privacy variables to their initial state, useful in tests.
 void resetPrivacyVariablesForTesting() {
-  PrivacyKit.client = null;
   _privacyVariablesCaptured = false;
   _appDeveloper = _envDeveloper;
   _appDisplayName = _envAppName;
@@ -310,8 +312,7 @@ Future<bool> postAppData({http.Client? client}) async {
     'version': versionNumber,
   };
 
-  final effective = client ?? PrivacyKit.client;
-  final httpClient = effective ?? http.Client();
+  final httpClient = client ?? http.Client();
   try {
     final response = await httpClient
         .post(Uri.parse(appDataEndpoint), body: payload)
@@ -322,7 +323,7 @@ Future<bool> postAppData({http.Client? client}) async {
   } finally {
     // Only close a client this function created; a caller-supplied one is
     // theirs to dispose.
-    if (effective == null) httpClient.close();
+    if (client == null) httpClient.close();
   }
 }
 
@@ -365,8 +366,7 @@ class ProjectEntry {
 /// Throws on a non-200 response or a timeout, so the caller can show one clear
 /// failure message instead of a half-populated table.
 Future<List<ProjectEntry>> fetchProjects({http.Client? client}) async {
-  final effective = client ?? PrivacyKit.client;
-  final httpClient = effective ?? http.Client();
+  final httpClient = client ?? http.Client();
   try {
     var response = await httpClient
         .get(Uri.parse(projectsCsvUrl))
@@ -387,7 +387,7 @@ Future<List<ProjectEntry>> fetchProjects({http.Client? client}) async {
     // names survive.
     return parseProjectsCsv(response.bodyBytes);
   } finally {
-    if (effective == null) httpClient.close();
+    if (client == null) httpClient.close();
   }
 }
 
@@ -400,7 +400,7 @@ Future<ProjectEntry> fetchCurrentAppData({http.Client? client}) async {
         : (await PackageInfo.fromPlatform()).packageName,
   );
   try {
-    final projects = await fetchProjects(client: client ?? PrivacyKit.client);
+    final projects = await fetchProjects(client: client);
     final normalizedPkg = pkg.trim().toLowerCase();
     final normalizedApp = appDisplayName.trim().toLowerCase();
     return projects.firstWhere(
@@ -440,44 +440,12 @@ Future<ProjectEntry> fetchCurrentAppData({http.Client? client}) async {
   }
 }
 
-/// Default projects covered by the policy, available offline and when network fails.
-const defaultProjectsList = <ProjectEntry>[
-  ProjectEntry(
-    developer: defaultAppDeveloper,
-    appName: defaultAppDisplayName,
-    packageName: defaultAppPackageName,
-    buildDate: '12/08/2026',
-    versionNumber: defaultVersionNumber,
-  ),
-  ProjectEntry(
-    developer: defaultAppDeveloper,
-    appName: 'Airline Investor',
-    packageName: 'com.stefanronnkvist.paid.airlineinvestor',
-    buildDate: '04/01/2026',
-  ),
-  ProjectEntry(
-    developer: defaultAppDeveloper,
-    appName: 'Grammar Study',
-    packageName: 'com.stefanronnkvist.paid.grammarstudy',
-    buildDate: '04/01/2026',
-  ),
-  ProjectEntry(
-    developer: defaultAppDeveloper,
-    appName: 'Number Pick',
-    packageName: 'com.stefanronnkvist.paid.numberpick',
-    buildDate: '04/01/2026',
-  ),
-];
-
 /// Parses CSV [bytes] into [ProjectEntry] rows.
 ///
 /// Columns are located by header name (`developer`, `app_name`, `package_name`,
 /// `build_date`) so a reordered export still works. Unknown columns are ignored.
 List<ProjectEntry> parseProjectsCsv(List<int> bytes) {
-  var text = utf8.decode(bytes, allowMalformed: true);
-  if (text.startsWith('\uFEFF')) {
-    text = text.substring(1);
-  }
+  final text = utf8.decode(bytes, allowMalformed: true);
   final rows = parseCsv(
     text,
   ).where((row) => row.any((c) => c.trim().isNotEmpty));
@@ -581,7 +549,7 @@ class PrivacySection {
   String get body => description;
 }
 
-/// The policy body, in display order.
+/// Default policy body used if the hosted policy cannot be loaded.
 const privacyPolicySections = <PrivacySection>[
   PrivacySection(
     title: 'Information Collection',
@@ -593,8 +561,12 @@ const privacyPolicySections = <PrivacySection>[
   PrivacySection(
     title: 'Data Storage',
     description:
-        'All storage is local to your device. Nothing is stored remotely, '
-        'and no data is uploaded to a server or any cloud service.',
+        'Game preferences and Five Card progress are stored locally on your '
+        'device. Contact messages and app identity details are sent to the '
+        'developer over the network when you submit a message or when the '
+        'app starts. The app identity report contains the developer, app '
+        'name, package name, build date, and version; it does not include '
+        'your contact details or game state.',
   ),
   PrivacySection(
     title: 'How Information Is Used',
@@ -630,26 +602,129 @@ const privacyPolicySections = <PrivacySection>[
   ),
 ];
 
+const _fallbackPrivacyText = '''<title>Privacy Policy and Warranty</title>
+<title>Information Collection</title><description>This website may collect information that you provide directly, such as your name, email address, and the contents of messages you send through a contact form.</description>
+<title>Data Storage</title><description>Game preferences and Five Card progress are stored locally on your device. Contact messages and app identity details are sent to the developer over the network when you submit a message or when the app starts. The app identity report contains the developer, app name, package name, build date, and version; it does not include your contact details or game state.</description>
+<title>How Information Is Used</title><description>Information you provide is used to respond to inquiries, maintain the website, and improve its content and functionality.</description>
+<title>Information Sharing</title><description>Personal information is not sold or rented. It may be disclosed when required by law or when necessary to protect the website and its users.</description>
+<title>Third-Party Services</title><description>No third-party services are used. Because no third-party services are involved, no data is collected by or shared with third parties.</description>
+<title>Warranty Disclaimer</title><description>The website and its content are provided as is, without warranties of any kind. Availability, accuracy, and fitness for a particular purpose are not guaranteed.</description>
+<title>Policy Changes</title><description>This policy may be updated periodically. Any changes will be shown on this page with a revised effective date.</description>
+''';
+
+/// A parsed policy document containing a document title and ordered sections.
+class PrivacyDocument {
+  const PrivacyDocument({required this.title, required this.sections});
+
+  final String title;
+  final List<PrivacySection> sections;
+}
+
+/// Parses the hosted `<title>` / `<description>` format used by the policy file.
+PrivacyDocument parsePrivacyDocument(String rawText) {
+  final text = rawText.replaceFirst(RegExp(r'^\uFEFF'), '');
+  final matches = RegExp(
+    r'<title>(.*?)</title>(?:\s*<description>(.*?)</description>)?',
+    caseSensitive: false,
+    dotAll: true,
+  ).allMatches(text).toList();
+
+  if (matches.isEmpty) {
+    return PrivacyDocument(
+      title: 'Privacy Policy and Warranty',
+      sections: [
+        PrivacySection(title: 'Privacy Policy', description: text.trim()),
+      ],
+    );
+  }
+
+  var documentTitle = 'Privacy Policy and Warranty';
+  var firstSection = 0;
+  final firstTitle = matches.first.group(1)?.trim() ?? '';
+  final firstDescription = matches.first.group(2)?.trim() ?? '';
+  if (firstDescription.isEmpty && firstTitle.isNotEmpty) {
+    documentTitle = firstTitle;
+    firstSection = 1;
+  }
+
+  final sections = <PrivacySection>[
+    for (final match in matches.skip(firstSection))
+      if ((match.group(1)?.trim().isNotEmpty ?? false) ||
+          (match.group(2)?.trim().isNotEmpty ?? false))
+        PrivacySection(
+          title: match.group(1)?.trim() ?? '',
+          description: match.group(2)?.trim() ?? '',
+        ),
+  ];
+
+  return PrivacyDocument(
+    title: documentTitle,
+    sections: sections.isEmpty ? privacyPolicySections : sections,
+  );
+}
+
+/// Loads and parses the canonical hosted policy, falling back to embedded copy.
+Future<PrivacyDocument> fetchPrivacyDocument({
+  http.Client? client,
+  String url = privacyPolicyTextUrl,
+}) async {
+  final effective = client ?? PrivacyKit.client;
+  final httpClient = effective ?? http.Client();
+  try {
+    final response = await httpClient
+        .get(Uri.parse(url.trim().replaceAll(' ', '%20')))
+        .timeout(const Duration(seconds: 10));
+    if (response.statusCode == 200 && response.bodyBytes.isNotEmpty) {
+      final text = utf8.decode(response.bodyBytes, allowMalformed: true);
+      if (text.trim().isNotEmpty) return parsePrivacyDocument(text);
+    }
+  } catch (_) {
+    // Display the bundled policy content when offline or the endpoint fails.
+  } finally {
+    if (effective == null) httpClient.close();
+  }
+  return parsePrivacyDocument(_fallbackPrivacyText);
+}
+
+bool _isProjectsSection(String title) {
+  final normalized = title.toLowerCase().trim();
+  return normalized == 'projects' ||
+      normalized == 'covered projects' ||
+      normalized == 'apps covered' ||
+      normalized == 'project list';
+}
+
 
 
 // =============================================================================
 // 6. Policy tab
 // =============================================================================
 
-/// Displays the complete privacy policy as a centered list of sections.
-class PrivacyTab extends StatelessWidget {
+/// Displays the current hosted policy, falling back to embedded policy text.
+class PrivacyTab extends StatefulWidget {
   const PrivacyTab({super.key, this.client});
 
   final http.Client? client;
 
-  http.Client? get _effectiveClient => client ?? PrivacyKit.client;
+  @override
+  State<PrivacyTab> createState() => _PrivacyTabState();
+}
+
+class _PrivacyTabState extends State<PrivacyTab> {
+  late Future<PrivacyDocument> _document;
+
+  @override
+  void initState() {
+    super.initState();
+    _document = fetchPrivacyDocument(client: widget.client);
+  }
+
+  void _retry() {
+    setState(() => _document = fetchPrivacyDocument(client: widget.client));
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final headingColor = colorScheme.onSurface;
-
     return Material(
       type: MaterialType.transparency,
       child: SingleChildScrollView(
@@ -660,32 +735,64 @@ class PrivacyTab extends StatelessWidget {
             constraints: const BoxConstraints(maxWidth: 780),
             padding: const EdgeInsets.all(36),
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerLow,
-              border: Border.all(color: colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFFF8FAF8),
+              border: Border.all(color: const Color(0xFFD7DED9)),
+              borderRadius: BorderRadius.circular(8),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Privacy Policy and Warranty',
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    color: headingColor,
-                    fontFamily: 'Georgia',
-                    fontWeight: FontWeight.w600,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                _CurrentAppMetadata(client: _effectiveClient),
-                const SizedBox(height: 28),
-                _ProjectsSection(client: _effectiveClient),
-                const SizedBox(height: 22),
-                for (final section in privacyPolicySections) ...[
-                  _PrivacySectionRow(section: section),
-                  const SizedBox(height: 22),
-                ],
-              ],
+            child: FutureBuilder<PrivacyDocument>(
+              future: _document,
+              builder: (context, snapshot) {
+                final document = snapshot.data;
+                if (document == null && snapshot.hasError) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('The privacy policy could not be loaded.'),
+                      TextButton.icon(
+                        onPressed: _retry,
+                        icon: const Icon(Icons.refresh, size: 18),
+                        label: const Text('Retry'),
+                      ),
+                    ],
+                  );
+                }
+                final policy = document ??
+                    parsePrivacyDocument(_fallbackPrivacyText);
+                final hasProjectsSection = policy.sections.any(
+                  (section) => _isProjectsSection(section.title),
+                );
+
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      policy.title,
+                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontFamily: 'Georgia',
+                        fontWeight: FontWeight.w600,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    _CurrentAppMetadata(client: widget.client),
+                    const SizedBox(height: 28),
+                    for (final section in policy.sections) ...[
+                      if (_isProjectsSection(section.title)) ...[
+                        _ProjectsSection(
+                          client: widget.client,
+                          title: section.title,
+                          description: section.description,
+                        ),
+                      ] else ...[
+                        _PrivacySectionRow(section: section),
+                      ],
+                      const SizedBox(height: 22),
+                    ],
+                    if (!hasProjectsSection)
+                      _ProjectsSection(client: widget.client),
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -710,11 +817,11 @@ class _CurrentAppMetadataState extends State<_CurrentAppMetadata> {
   @override
   void initState() {
     super.initState();
-    _appData = fetchCurrentAppData(client: widget.client ?? PrivacyKit.client);
+    _appData = fetchCurrentAppData(client: widget.client);
   }
 
   void _retry() {
-    setState(() => _appData = fetchCurrentAppData(client: widget.client ?? PrivacyKit.client));
+    setState(() => _appData = fetchCurrentAppData(client: widget.client));
   }
 
   @override
@@ -762,10 +869,6 @@ class _PolicyMetaLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final labelColor = theme.colorScheme.onSurface;
-    final valueColor = theme.colorScheme.onSurfaceVariant;
-
     return Padding(
       padding: const EdgeInsets.only(top: 2),
       child: Text.rich(
@@ -773,18 +876,12 @@ class _PolicyMetaLine extends StatelessWidget {
           children: [
             TextSpan(
               text: '$label: ',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                color: labelColor,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
-            TextSpan(
-              text: value,
-              style: TextStyle(color: valueColor),
-            ),
+            TextSpan(text: value),
           ],
         ),
-        style: const TextStyle(fontSize: 13),
+        style: const TextStyle(color: Color(0xFF5F6B63), fontSize: 13),
       ),
     );
   }
@@ -798,30 +895,20 @@ class _PrivacySectionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final headingColor = theme.colorScheme.onSurface;
-    final bodyColor = theme.colorScheme.onSurfaceVariant;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           section.title,
-          style: TextStyle(
-            color: headingColor,
+          style: const TextStyle(
+            color: Color(0xFF17211B),
             fontFamily: 'Georgia',
             fontWeight: FontWeight.w600,
             fontSize: 19,
           ),
         ),
         const SizedBox(height: 8),
-        Text(
-          section.description,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: bodyColor,
-            height: 1.5,
-          ),
-        ),
+        Text(section.description),
       ],
     );
   }
@@ -838,9 +925,16 @@ class _PrivacySectionRow extends StatelessWidget {
 /// loads, and if it fails, the section still renders its heading so the policy
 /// reads continuously; the failure case offers a retry instead of an empty gap.
 class _ProjectsSection extends StatefulWidget {
-  const _ProjectsSection({this.client});
+  const _ProjectsSection({
+    this.client,
+    this.title = 'Projects',
+    this.description =
+        'This policy applies to each of the following projects, read from the published app table.',
+  });
 
   final http.Client? client;
+  final String title;
+  final String description;
 
   @override
   State<_ProjectsSection> createState() => _ProjectsSectionState();
@@ -852,74 +946,51 @@ class _ProjectsSectionState extends State<_ProjectsSection> {
   @override
   void initState() {
     super.initState();
-    _projects = _fetchProjectsWithFallback();
-  }
-
-  Future<List<ProjectEntry>> _fetchProjectsWithFallback() async {
-    try {
-      final list = await fetchProjects(
-        client: widget.client ?? PrivacyKit.client,
-      );
-      if (list.isNotEmpty) {
-        return list;
-      }
-    } catch (_) {
-      // Fall back to bundled projects if network request fails.
-    }
-    return defaultProjectsList;
+    _projects = fetchProjects(client: widget.client);
   }
 
   void _retry() {
-    setState(() => _projects = _fetchProjectsWithFallback());
+    setState(() => _projects = fetchProjects(client: widget.client));
   }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final headingColor = theme.colorScheme.onSurface;
-    final bodyColor = theme.colorScheme.onSurfaceVariant;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Projects',
-          style: TextStyle(
-            color: headingColor,
+          widget.title,
+          style: const TextStyle(
+            color: Color(0xFF17211B),
             fontFamily: 'Georgia',
             fontWeight: FontWeight.w600,
             fontSize: 19,
           ),
         ),
-        const SizedBox(height: 8),
-        Text(
-          'This policy applies to each of the following projects, read from the '
-          'published app table.',
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: bodyColor,
-            height: 1.5,
-          ),
-        ),
+        if (widget.description.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(widget.description),
+        ],
         const SizedBox(height: 12),
         FutureBuilder<List<ProjectEntry>>(
           future: _projects,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const SizedBox(
+                    SizedBox(
                       width: 16,
                       height: 16,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: 12),
                     Flexible(
                       child: Text(
                         'Loading projects...',
-                        style: TextStyle(color: bodyColor),
+                        style: TextStyle(color: Color(0xFF5F6B63)),
                       ),
                     ),
                   ],
@@ -933,9 +1004,9 @@ class _ProjectsSectionState extends State<_ProjectsSection> {
 
             final projects = snapshot.data ?? const <ProjectEntry>[];
             if (projects.isEmpty) {
-              return Text(
+              return const Text(
                 'No projects are currently listed.',
-                style: TextStyle(color: bodyColor),
+                style: TextStyle(color: Color(0xFF5F6B63)),
               );
             }
 
@@ -963,27 +1034,24 @@ class _ProjectCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainer,
+        color: const Color(0xFFF2F7F4),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colorScheme.outlineVariant),
+        border: Border.all(color: const Color(0xFFD7E5DC)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             project.appName.isEmpty ? project.packageName : project.appName,
-            style: TextStyle(
+            style: const TextStyle(
               fontFamily: 'Georgia',
               fontWeight: FontWeight.w600,
               fontSize: 15,
-              color: colorScheme.onSurface,
+              color: Color(0xFF0B2B20),
             ),
           ),
           const SizedBox(height: 10),
@@ -1003,14 +1071,13 @@ class _ProjectsError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        const Text(
           'The project list could not be loaded. Check your connection and try '
           'again.',
-          style: TextStyle(color: theme.colorScheme.error),
+          style: TextStyle(color: Color(0xFF8A4B2F)),
         ),
         const SizedBox(height: 8),
         TextButton.icon(
@@ -1034,8 +1101,7 @@ class _ProjectsError extends StatelessWidget {
 /// Keeping them in one place means a port only has to look at this class
 /// instead of tracing imports across several files.
 abstract final class PrivacyKit {
-  /// Optional default HTTP client to use for reporting and fetching CSV data.
-  /// When null, an internal standard client is created.
+  /// Optional default HTTP client used by reporting and hosted data fetches.
   static http.Client? client;
 
   /// Captures privacy variables during application boot: [appDeveloper],
@@ -1112,14 +1178,15 @@ class _PrivacyHomeScreen extends StatelessWidget {
 
   final http.Client? client;
 
+  static const _ink = Color(0xFF07110E);
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Privacy Policy'),
-        backgroundColor: theme.colorScheme.surface,
-        foregroundColor: theme.colorScheme.onSurface,
+        backgroundColor: const Color(0xFFF8FAF8),
+        foregroundColor: _ink,
         surfaceTintColor: Colors.transparent,
       ),
       body: SafeArea(
@@ -1128,4 +1195,6 @@ class _PrivacyHomeScreen extends StatelessWidget {
     );
   }
 }
+
+
 

@@ -1,6 +1,6 @@
 Shuffle Master is an interactive deck exploration tool for understanding perfect Faro shuffles, simulating binary shuffle sequences, predicting card positions, and playing five-hand Black Jack with mathematically ordered decks.
 
-A perfect Faro shuffle is deterministic: it splits a 52-card deck into equal halves and interlaces them in a precise pattern rather than mixing them randomly. Shuffle Master visualizes these permutations step by step. Card tools work completely offline; only Contact and Inquiries need an internet connection.
+A perfect Faro shuffle is deterministic: it splits a 52-card deck into equal halves and interlaces them in a precise pattern rather than mixing them randomly. Shuffle Master visualizes these permutations step by step. Card browsing, shuffle tools, the challenge, and Black Jack work offline. Contact, Inquiries, the startup app-data report, and the current privacy policy/project list use an internet connection.
 
 VISUALIZE PERFECT FARO SHUFFLES
 
@@ -28,7 +28,7 @@ Browse the full 52-card deck grouped by suit, and choose from 10 distinct card-b
 
 NAVIGATION AND ONLINE TOOLS
 
-Ten dedicated tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, Help, and Privacy. Contact allows sending questions and diagnostics to the developer; Inquiries lists filtered submissions without personal details. Help provides full guidance, and Privacy details offline data practices.
+Ten dedicated tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, Help, and Privacy. Contact sends the information you submit and app diagnostics to the developer; Inquiries loads submissions filtered to this app. On startup, app name, package name, version, and build date are also sent to the developer endpoint as a best-effort report. Help provides feature guidance. Privacy loads its policy text and covered-project list from StefanRonnkvist.com, so it needs an internet connection for current content.
 
 KEY FEATURES
 
@@ -38,4 +38,4 @@ KEY FEATURES
 - Interactive 52-card position challenge
 - 5-hand Black Jack with persistent state and dealer logic
 - 10 selectable card backs
-- Built-in Help and local-only Privacy policy
+- Built-in Help and hosted Privacy policy with a retry state if loading fails

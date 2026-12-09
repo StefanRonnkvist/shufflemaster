@@ -22,8 +22,8 @@ void main() {
       expect(appDeveloper, equals('Stefan Ronnkvist'));
       expect(appDisplayName, equals('Shuffle Master'));
       expect(appPackageName, equals('com.stefanronnkvist.paid.shufflemaster'));
-      expect(versionNumber, equals('0.1.34+35'));
-      expect(appVersion, equals('0.1.34+35'));
+      expect(versionNumber, equals('0.1.37+38'));
+      expect(appVersion, equals('0.1.37+38'));
       expect(privacyPolicyEffectiveDate, matches(r'^\d{2}/\d{2}/\d{4}$'));
       expect(appBuildDate, equals(privacyPolicyEffectiveDate));
     });
@@ -70,7 +70,7 @@ void main() {
           appPackageName,
           equals('com.stefanronnkvist.paid.shufflemaster'),
         );
-        expect(versionNumber, equals('0.1.34+35'));
+        expect(versionNumber, equals('0.1.37+38'));
       },
     );
 
@@ -234,6 +234,19 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) async {
+        if (request.url.toString() == privacyPolicyTextUrl) {
+          return http.Response(
+            '<title>Information Collection</title><description>Collection text.</description>'
+            '<title>Data Storage</title><description>Storage text.</description>'
+            '<title>How Information Is Used</title><description>Usage text.</description>'
+            '<title>Information Sharing</title><description>Sharing text.</description>'
+            '<title>Third-Party Services</title><description>Third-party text.</description>'
+            '<title>Warranty Disclaimer</title><description>Warranty text.</description>'
+            '<title>Policy Changes</title><description>Changes text.</description>'
+            '<title>Projects</title><description>Project list follows.</description>',
+            200,
+          );
+        }
         return http.Response(
           'developer,app_name,package_name,build_date\n'
           'Stefan Ronnkvist,Shuffle Master,com.stefanronnkvist.paid.shufflemaster,12/06/2026\n',
@@ -249,18 +262,81 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Privacy Policy and Warranty'), findsOneWidget);
-      for (final heading in <String>[
-        'Information Collection',
-        'Data Storage',
-        'How Information Is Used',
-        'Information Sharing',
-        'Third-Party Services',
-        'Projects',
-        'Warranty Disclaimer',
-        'Policy Changes',
-      ]) {
-        expect(find.text(heading), findsOneWidget, reason: heading);
-      }
+      expect(find.text('Information Collection'), findsOneWidget);
+      expect(find.text('Collection text.'), findsOneWidget);
+      expect(find.text('Projects'), findsOneWidget);
+    });
+
+    test('loads policy text from the configured hosted URL', () async {
+      String? requestedUrl;
+      final mockClient = MockClient((request) async {
+        requestedUrl = request.url.toString();
+        return http.Response(
+          '<title>Privacy Policy and Warranty</title>'
+          '<title>Hosted Section</title><description>Hosted text</description>',
+          200,
+        );
+      });
+
+      final document = await fetchPrivacyDocument(client: mockClient);
+      expect(document.sections.single.title, 'Hosted Section');
+      expect(document.sections.single.description, 'Hosted text');
+      expect(requestedUrl, privacyPolicyTextUrl);
+    });
+
+    test('parses hosted title and description tags into policy sections', () {
+      final document = parsePrivacyDocument(
+        '<title>Privacy Policy and Warranty</title>'
+        '<title>Data Storage</title><description>Stored locally.</description>'
+        '<title>Policy Changes</title><description>May be updated.</description>',
+      );
+
+      expect(document.title, 'Privacy Policy and Warranty');
+      expect(document.sections, hasLength(2));
+      expect(document.sections.first.title, 'Data Storage');
+      expect(document.sections.first.description, 'Stored locally.');
+      expect(document.sections.last.title, 'Policy Changes');
+      expect(document.sections.last.description, 'May be updated.');
+    });
+
+    test('falls back to embedded policy when hosted text is unavailable', () async {
+      final mockClient = MockClient((request) async {
+        return http.Response('Unavailable', 503);
+      });
+
+      final document = await fetchPrivacyDocument(client: mockClient);
+      expect(document.title, 'Privacy Policy and Warranty');
+      expect(document.sections, isNotEmpty);
+      expect(document.sections.first.title, 'Information Collection');
+    });
+
+    testWidgets('renders hosted policy headings and descriptions', (
+      WidgetTester tester,
+    ) async {
+      const hostedText =
+          '<title>Privacy Policy and Warranty</title>'
+          '<title>Hosted Section</title><description>Hosted policy text.</description>';
+      final mockClient = MockClient((request) async {
+        if (request.url.toString() == privacyPolicyTextUrl) {
+          return http.Response(hostedText, 200);
+        }
+        return http.Response(
+          'developer,app_name,package_name,build_date\n'
+          'Stefan Ronnkvist,Shuffle Master,com.stefanronnkvist.paid.shufflemaster,12/06/2026\n',
+          200,
+        );
+      });
+
+      await tester.pumpWidget(
+        MaterialApp(home: Scaffold(body: PrivacyTab(client: mockClient))),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump();
+
+      expect(find.text('Privacy Policy and Warranty'), findsOneWidget);
+      expect(find.text('Hosted Section'), findsOneWidget);
+      expect(find.text('Hosted policy text.'), findsOneWidget);
     });
 
     testWidgets('uses theme colors and avoids washed out text in dark mode', (
@@ -314,4 +390,7 @@ void main() {
     });
   });
 }
+
+
+
 

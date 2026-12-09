@@ -1,6 +1,6 @@
 # Shuffle Master
 
-Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. It also includes an in-app Privacy tab carrying the StefanRonnkvist.com privacy policy and warranty. Its card and shuffle tools work locally; only Contact and Inquiries need an internet connection. The configured release workflows build for Android, Web, and Windows.
+Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. Card browsing, shuffle calculations, the challenge, and Black Jack run locally. Contact, Inquiries, the startup app-data report, and the hosted privacy policy/project list use StefanRonnkvist.com and require an internet connection. The project includes Android, iOS, Web, Windows, macOS, and Linux platform scaffolding; release helper scripts target Android APK/app bundle and Windows MSIX.
 
 ## Features
 
@@ -18,7 +18,8 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - Build release packages for Android, Web, and Windows with the configured release workflows.
 - Scroll the tab bar horizontally on narrow windows or with large text scaling when all ten tabs do not fit.
 - Contact the developer with your name, return email, question, and app diagnostics, or view inquiries filtered to this app; both Information views require internet access.
-- Read the in-app privacy policy and warranty, including the packages it covers and the warranty disclaimer.
+- On startup, send app name, package name, version, and build date to the developer endpoint; this is a best-effort network request.
+- Load the privacy policy text and covered-project list from StefanRonnkvist.com; internet access is needed for current content.
 
 ## App Tabs
 
@@ -31,7 +32,7 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - **Black Jack:** Configure In (`1-52`), Out (`1-8`), or Binary (`1-51`), deal five player hands, and play each in turn with Hit or Stand. The dealer hits on 17 or less after all players finish.
 - **Information:** Two sub-tabs, **Contact** and **Inquiries**. Contact sends your name, email, question, and the displayed app diagnostics to the developer. Inquiries lists app-filtered submission details without names or email addresses. Both require an internet connection.
 - **Help:** Read in-app guidance for every feature.
-- **Privacy:** Read the StefanRonnkvist.com privacy policy and warranty: information collection, local-only data storage, information use and sharing, the projects the policy covers, and the warranty disclaimer.
+- **Privacy:** Load the current privacy policy and covered-project list from StefanRonnkvist.com. The text includes information collection, data storage, information use and sharing, third-party services, warranty, and policy changes; an internet connection is required.
 
 Tabs appear in the order above. When every tab fits, the bar fills the full width with equally sized tabs. It becomes horizontally scrollable only when the labels and their padding would overflow the available width, so every tab stays reachable in narrow windows or with large text sizes.
 
@@ -112,7 +113,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.34+35`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.34.35` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
+The app version is `0.1.37+38`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.37.38` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
 
 ## Store Listing
 
@@ -123,23 +124,42 @@ Google Play descriptions are maintained in the publishing-copy files:
 
 The long description covers every app tab and explains which features work offline versus which require an internet connection. Run `./scripts/audit-docs.ps1` after changing the app so the README, store copy, and Help tab are checked against the source and reported as kept in step.
 
-## Project Layout
+## Simplified Project Structure
 
-- `lib/main.dart` is the application entry point.
-- `lib/app/` contains startup state, splash presentation, and tab composition.
-- `lib/features/card_backs/` contains the card-back selection experience.
-- `lib/features/deck/` contains the standard deck reference view.
-- `lib/features/faro/` contains the animated Faro shuffles and prediction challenge.
-- `lib/features/binary_shuffle/` contains binary Faro sequence emulation.
-- `lib/features/black_jack/` contains the ordered-deck Black Jack table.
-- `lib/features/help/` contains in-app guidance.
-- `lib/features/privacy/` contains the in-app privacy policy and warranty.
-- `lib/shared/` contains shared card models, Faro logic, and presentation widgets.
-- `lib/features/information/` contains the top-level Information tab.
-- `lib/contact/` contains the reusable contact form and inquiry views.
-- `test/app/` covers tab composition and overflow behavior.
-- `test/features/` covers the Faro Challenge and Black Jack flows.
-- `test/shared/` contains focused tests for shared domain behavior.
-- `scripts/` contains maintenance, versioning, and release helpers.
-- `store_listing/` contains publishing copy for the app stores.
+```text
+lib/
+  main.dart                 startup and best-effort app-data report
+  app/                      app state, splash screen, top-level tabs
+  features/                 one folder per user-facing feature
+    card_backs/             selectable card-back designs
+    deck/                   standard 52-card reference deck
+    faro/                   Faro animations, shuffle controls, challenge
+    binary_shuffle/         six-bit shuffle input and emulation
+    black_jack/             game UI, rules, and persisted game state
+    information/            Contact and Inquiries sub-tabs
+    help/                   in-app feature guide
+    privacy/                hosted policy, project data, startup reporting
+  contact/                  reusable contact form and inquiry CSV reader
+  shared/                   deck/shuffle logic and shared presentation widgets
+
+test/                       tests grouped by app, feature, and shared logic
+assets/                     app artwork; store icon lives here
+store_listing/              Google Play short and full descriptions
+scripts/                    documentation audit, build, version, and cleanup tools
+platform folders/           Flutter Android, iOS, Web, Windows, macOS, Linux hosts
+```
+
+### Code and Data Flow
+1. `main.dart` initializes Flutter, captures app identity/build metadata, then starts a non-blocking best-effort report to the developer endpoint.
+2. `ShuffleMasterApp` restores the selected card back from local preferences and then constructs `HomeTabsPage`.
+3. `HomeTabsPage` provides ten top-level tabs. Feature pages own their controls and UI; reusable card visuals and Faro operations live under `lib/shared/`.
+4. The Black Jack page uses `BlackJackState` for serialization and a preference-backed store to restore a game after restart.
+5. Contact posts form content and app diagnostics. Inquiries downloads a hosted CSV and filters rows for the installed app. Privacy loads policy text and project metadata from hosted endpoints. Those flows require internet; card/shuffle/game functions work locally.
+6. Tests mirror the app boundary: tab composition in `test/app/`, feature behavior in `test/features/`, and reusable domain logic in `test/shared/`.
+
+## Project Layout
+The folders above are the simplified map. `android/`, `ios/`, `web/`, `windows/`, `macos/`, and `linux/` contain Flutter platform host projects. `scripts/` provides release and maintenance helpers; `store_listing/` holds publishing copy.
+
+
+
 

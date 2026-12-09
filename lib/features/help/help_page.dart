@@ -101,12 +101,12 @@ class HelpPage extends StatelessWidget {
       icon: Icons.privacy_tip_outlined,
       title: 'Privacy',
       description:
-          'Read the StefanRonnkvist.com privacy policy and warranty, covering '
-          'information collection, local-only data storage, how information is '
-          'used and shared, the projects the policy applies to, and the '
-          'warranty disclaimer. The tab works offline: all data is stored '
-          'locally on your device, no third-party services are used, and no '
-          'information is collected by or shared with third parties.',
+          'The policy text and covered-project list are loaded from '
+          'StefanRonnkvist.com, so this tab needs an internet connection to '
+          'show the latest content. At startup, the app also reports its app '
+          'name, package name, version, and build date to the developer site. '
+          'Contact submissions send the details you enter and app diagnostics; '
+          'Inquiries retrieves records for this app.',
     ),
   ];
 
@@ -141,7 +141,10 @@ class HelpPage extends StatelessWidget {
                     'Card, shuffle, challenge, and Black Jack features work '
                     'locally. The Information tab has online Contact and '
                     'Inquiries views that require an internet connection, and '
-                    'the Privacy tab shows the full policy offline.',
+                    'the Privacy tab loads the current policy and project list '
+                    'from the developer site and needs an internet connection. '
+                    'At startup, app identity and build metadata are also sent '
+                    'to the developer site.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
