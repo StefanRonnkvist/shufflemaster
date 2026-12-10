@@ -31,7 +31,7 @@ Future<bool> uploadCurrentAppData({
         ? 'Shuffle Master'
         : info.appName.trim();
     final String version = info.version.trim().isEmpty
-        ? '0.1.37+38'
+        ? '0.1.38+39'
         : info.version.trim();
 
     final http.Response response = await httpClient

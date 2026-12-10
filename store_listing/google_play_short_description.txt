@@ -1,1 +1,1 @@
-Explore Faro shuffles, test card predictions, and play Black Jack.
+Learn Faro shuffles, test card predictions, and play Black Jack.

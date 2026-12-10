@@ -48,13 +48,11 @@ class HelpPage extends StatelessWidget {
       icon: Icons.pin_outlined,
       title: 'Binary Shuffle',
       description:
-          'Enter a value from 0 to 51 to represent a six-bit Faro sequence '
-          'using place values 32, 16, 8, 4, 2, and 1. The circles show which '
-          'places are ignored and whether each processed bit applies an Out '
-          'shuffle (0) or an In shuffle (1); places above the selected value '
-          'are ignored. Select Emulate to watch each processed step and the '
-          'original top card move through the sequence. A value of 0 leaves '
-          'the deck unchanged.',
+          'Enter a value from 0 to 51 to make a six-bit sequence with place '
+          'values 32, 16, 8, 4, 2, and 1. Each processed 0 performs an Out '
+          'shuffle and each 1 performs an In shuffle. Places above the selected '
+          'value are ignored. Select Emulate to watch the steps and track the '
+          'original top card. A value of 0 leaves the deck unchanged.',
     ),
     (
       icon: Icons.layers_outlined,
@@ -84,23 +82,21 @@ class HelpPage extends StatelessWidget {
       icon: Icons.info_outline,
       title: 'Information',
       description:
-          'The Contact form asks for your name, return email, and question, and '
-          'sends the information you submit with displayed app diagnostics to '
-          'the developer over the internet. Inquiries downloads submissions '
-          'filtered for this app and displays app, version, series, content, '
-          'and date/time; it does not display names or email addresses. Both '
-          'views require an internet connection. The card, shuffle, challenge, '
-          'and Black Jack features work locally.',
+          'Contact sends the name, return email, question, and displayed app '
+          'diagnostics that you submit to the developer. Inquiries downloads '
+          'the submissions CSV and shows rows for this app, without names or '
+          'email addresses. Both views require an internet connection. Card '
+          'browsing, shuffling, the challenge, and Black Jack work locally.',
     ),
     (
       icon: Icons.cloud_upload_outlined,
       title: 'App Data Upload',
       description:
-          'The app includes an app-data upload function that can send the app '
-          'name, package name, version, developer, and current date to the '
-          'configured developer endpoint. It is not run automatically at '
-          'startup. Uploads need an internet connection and may fail if the '
-          'endpoint is unavailable.',
+          'A separate app-data function can send the app name, package name, '
+          'version, developer, and current date to its configured endpoint. '
+          'It is not part of normal startup and is not called automatically. '
+          'Like Contact and Inquiries, it needs an internet connection and '
+          'can fail when its server is unavailable.',
     ),
     (
       icon: Icons.help_outline,
@@ -132,15 +128,12 @@ class HelpPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Tap a tab to open it, swipe between pages, or scroll the '
-                    'top tab bar horizontally to reach hidden tabs. When every '
-                    'tab fits, the tabs share the full width equally; the bar '
-                    'scrolls only when all nine tabs and their padding do not '
-                    'fit, such as in a narrow window or with large text sizes. '
-                    'Card, shuffle, challenge, and Black Jack features work '
-                    'locally. The Information tab has online Contact and '
-                    'Inquiries views that require an internet connection. The app-data upload '
-                    'function is available to the app but is not run automatically.',
+                    'Tap a tab or swipe between pages. If all nine labels do '
+                    'not fit, scroll the tab bar horizontally to reach them. '
+                    'Card browsing, shuffling, the challenge, and Black Jack '
+                    'work offline. Contact and Inquiries need internet '
+                    'access. The separate app-data upload function is not '
+                    'called automatically.',
                   ),
                 ],
               ),
