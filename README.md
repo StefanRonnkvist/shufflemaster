@@ -84,3 +84,4 @@ The `scripts/build-release.ps1` helper supports `apk`, `appbundle`, and `msix` t
 
 The current app version is `0.1.38+39` in `pubspec.yaml`; the Windows `msix_version` is `0.1.38.39`. `scripts/bump-version.ps1` updates both formats.
 
+

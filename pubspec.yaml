@@ -1,7 +1,7 @@
 name: shufflemaster
 description: "Explore a 52-card deck, learn perfect Faro shuffles, test card predictions, and play five-hand Black Jack."
 publish_to: 'none'
-version: 0.1.39+40
+version: 0.1.40+41
 
 environment:
   sdk: ^3.13.2
@@ -28,4 +28,4 @@ flutter:
     - web/icons/icon-512.png
 
 msix_config:
-  msix_version: 0.1.39.40
+  msix_version: 0.1.40.41
