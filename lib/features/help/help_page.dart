@@ -93,20 +93,19 @@ class HelpPage extends StatelessWidget {
           'and Black Jack features work locally.',
     ),
     (
+      icon: Icons.cloud_upload_outlined,
+      title: 'App Data Upload',
+      description:
+          'The app includes an app-data upload function that can send the app '
+          'name, package name, version, developer, and current date to the '
+          'configured developer endpoint. It is not run automatically at '
+          'startup. Uploads need an internet connection and may fail if the '
+          'endpoint is unavailable.',
+    ),
+    (
       icon: Icons.help_outline,
       title: 'Help',
       description: 'Review the purpose and controls of every tab in the app.',
-    ),
-    (
-      icon: Icons.privacy_tip_outlined,
-      title: 'Privacy',
-      description:
-          'The policy text and covered-project list are loaded from '
-          'StefanRonnkvist.com, so this tab needs an internet connection to '
-          'show the latest content. At startup, the app also reports its app '
-          'name, package name, version, and build date to the developer site. '
-          'Contact submissions send the details you enter and app diagnostics; '
-          'Inquiries retrieves records for this app.',
     ),
   ];
 
@@ -136,16 +135,12 @@ class HelpPage extends StatelessWidget {
                     'Tap a tab to open it, swipe between pages, or scroll the '
                     'top tab bar horizontally to reach hidden tabs. When every '
                     'tab fits, the tabs share the full width equally; the bar '
-                    'scrolls only when all ten tabs and their padding do not '
+                    'scrolls only when all nine tabs and their padding do not '
                     'fit, such as in a narrow window or with large text sizes. '
                     'Card, shuffle, challenge, and Black Jack features work '
                     'locally. The Information tab has online Contact and '
-                    'Inquiries views that require an internet connection, and '
-                    'the Privacy tab loads the current policy and project list '
-                    'from the developer site and needs an internet connection. '
-                    'At startup, app identity and build metadata are also sent '
-                    'to the developer site.',
-                    style: Theme.of(context).textTheme.bodyMedium,
+                    'Inquiries views that require an internet connection. The app-data upload '
+                    'function is available to the app but is not run automatically.',
                   ),
                 ],
               ),

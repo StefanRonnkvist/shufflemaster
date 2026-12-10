@@ -25,6 +25,8 @@ void main() {
   ) async {
     await pumpHomeTabs(tester, const Size(2400, 900));
 
+    expect(find.text('Privacy'), findsNothing);
+    expect(find.text('Help'), findsOneWidget);
     expect(tester.widget<TabBar>(find.byType(TabBar)).isScrollable, isFalse);
 
     await pumpHomeTabs(tester, const Size(400, 800));

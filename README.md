@@ -1,6 +1,6 @@
 # Shuffle Master
 
-Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. Card browsing, shuffle calculations, the challenge, and Black Jack run locally. Contact, Inquiries, the startup app-data report, and the hosted privacy policy/project list use StefanRonnkvist.com and require an internet connection. The project includes Android, iOS, Web, Windows, macOS, and Linux platform scaffolding; release helper scripts target Android APK/app bundle and Windows MSIX.
+Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizing deterministic perfect Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack from Faro-ordered decks. Card browsing, shuffle calculations, the challenge, and Black Jack run locally. Contact and Inquiries use StefanRonnkvist.com and require an internet connection. A callable app-data uploader can send app identity and version metadata to `https://stefanronnkvisdt.com/appdata.csv`; it is not automatically called at startup. The project includes Android, iOS, Web, Windows, macOS, and Linux platform scaffolding; release helper scripts target Android APK/app bundle and Windows MSIX.
 
 ## Features
 
@@ -16,10 +16,9 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - Select from 10 card-back designs and retain the selection between sessions.
 - Use responsive layouts that adapt from phone-sized screens to tablets and desktops.
 - Build release packages for Android, Web, and Windows with the configured release workflows.
-- Scroll the tab bar horizontally on narrow windows or with large text scaling when all ten tabs do not fit.
+- Scroll the tab bar horizontally on narrow windows or with large text scaling when all nine tabs do not fit.
 - Contact the developer with your name, return email, question, and app diagnostics, or view inquiries filtered to this app; both Information views require internet access.
-- On startup, send app name, package name, version, and build date to the developer endpoint; this is a best-effort network request.
-- Load the privacy policy text and covered-project list from StefanRonnkvist.com; internet access is needed for current content.
+- Optionally upload the current app name, package name, version, developer, and date through the app-data upload function; this requires internet access and is not triggered automatically.
 
 ## App Tabs
 
@@ -31,8 +30,9 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, visualizi
 - **Faro Challenge:** Configure Out (`1-8`), In (`1-52`), or Binary shuffles and reveal numbered positions to verify a prediction.
 - **Black Jack:** Configure In (`1-52`), Out (`1-8`), or Binary (`1-51`), deal five player hands, and play each in turn with Hit or Stand. The dealer hits on 17 or less after all players finish.
 - **Information:** Two sub-tabs, **Contact** and **Inquiries**. Contact sends your name, email, question, and the displayed app diagnostics to the developer. Inquiries lists app-filtered submission details without names or email addresses. Both require an internet connection.
-- **Help:** Read in-app guidance for every feature.
-- **Privacy:** Load the current privacy policy and covered-project list from StefanRonnkvist.com. The text includes information collection, data storage, information use and sharing, third-party services, warranty, and policy changes; an internet connection is required.
+- **Help:** Read in-app guidance for every feature, including the optional app-data upload behavior.
+
+The app-data uploader posts form fields to `https://stefanronnkvisdt.com/appdata.csv`. This endpoint is separate from the Contact endpoint (`stefanronnkvist.com/contact.php`) and Inquiries CSV (`stefanronnkvist.com/submissions.csv`); those existing internet fetches remain enabled.
 
 Tabs appear in the order above. When every tab fits, the bar fills the full width with equally sized tabs. It becomes horizontally scrollable only when the labels and their padding would overflow the available width, so every tab stays reachable in narrow windows or with large text sizes.
 
@@ -113,7 +113,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The app version is `0.1.37+38`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.37.38` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
+The app version is `0.1.38+39`, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. The `msix_version` field in the same file follows the `0.1.38.39` form used for Windows packages, and `scripts/bump-version.ps1` updates both together.
 
 ## Store Listing
 
@@ -122,27 +122,27 @@ Google Play descriptions are maintained in the publishing-copy files:
 - `store_listing/google_play_short_description.txt` — short description (80-character limit)
 - `store_listing/google_play_full_description.txt` — full description (4,000-character limit)
 
-The long description covers every app tab and explains which features work offline versus which require an internet connection. Run `./scripts/audit-docs.ps1` after changing the app so the README, store copy, and Help tab are checked against the source and reported as kept in step.
+The long description covers every app tab and explains which features work offline versus which require an internet connection. Run `./scripts/audit-docs.ps1` after changing the app so the README, store copy, and Help tab are checked against the source and reported as kept in step. The uploader endpoint hostname is used as configured in `lib/app_data_uploader.dart`.
 
 ## Simplified Project Structure
 
 ```text
 lib/
-  main.dart                 startup and best-effort app-data report
-  app/                      app state, splash screen, top-level tabs
-  features/                 one folder per user-facing feature
+  main.dart                 initialize Flutter and launch the app
+  app_data_uploader.dart    optional app identity/version upload function
+  app/                      app state, splash screen, nine top-level tabs
+  contact/                  Contact form and Inquiries CSV reader
+  features/                 user-facing tab features
+    binary_shuffle/         six-bit shuffle input and emulation
+    black_jack/             game UI, rules, and persisted game state
     card_backs/             selectable card-back designs
     deck/                   standard 52-card reference deck
     faro/                   Faro animations, shuffle controls, challenge
-    binary_shuffle/         six-bit shuffle input and emulation
-    black_jack/             game UI, rules, and persisted game state
+    help/                   in-app feature guidance
     information/            Contact and Inquiries sub-tabs
-    help/                   in-app feature guide
-    privacy/                hosted policy, project data, startup reporting
-  contact/                  reusable contact form and inquiry CSV reader
-  shared/                   deck/shuffle logic and shared presentation widgets
+  shared/                   deck/shuffle logic and reusable presentation
 
-test/                       tests grouped by app, feature, and shared logic
+test/                       app, feature, shared-logic, and uploader tests
 assets/                     app artwork; store icon lives here
 store_listing/              Google Play short and full descriptions
 scripts/                    documentation audit, build, version, and cleanup tools
@@ -150,15 +150,35 @@ platform folders/           Flutter Android, iOS, Web, Windows, macOS, Linux hos
 ```
 
 ### Code and Data Flow
-1. `main.dart` initializes Flutter, captures app identity/build metadata, then starts a non-blocking best-effort report to the developer endpoint.
+1. `main.dart` initializes Flutter and starts the app; it does not perform an app-data upload.
 2. `ShuffleMasterApp` restores the selected card back from local preferences and then constructs `HomeTabsPage`.
-3. `HomeTabsPage` provides ten top-level tabs. Feature pages own their controls and UI; reusable card visuals and Faro operations live under `lib/shared/`.
-4. The Black Jack page uses `BlackJackState` for serialization and a preference-backed store to restore a game after restart.
-5. Contact posts form content and app diagnostics. Inquiries downloads a hosted CSV and filters rows for the installed app. Privacy loads policy text and project metadata from hosted endpoints. Those flows require internet; card/shuffle/game functions work locally.
-6. Tests mirror the app boundary: tab composition in `test/app/`, feature behavior in `test/features/`, and reusable domain logic in `test/shared/`.
+3. `HomeTabsPage` provides nine top-level tabs. Feature pages own their controls and UI; reusable card visuals and Faro operations live under `lib/shared/`.
+4. The Black Jack page uses `BlackJackState` for serialization and preference-backed storage to restore a game after restart.
+5. Contact posts submitted form content and app diagnostics to the contact endpoint. Inquiries downloads a hosted CSV and filters rows for the installed app. These features require internet; card/shuffle/game functions work locally.
+6. `uploadCurrentAppData()` in `lib/app_data_uploader.dart` separately posts app identity/version fields and the current date to the configured app-data endpoint. Call it explicitly when a report is wanted; it is not wired to startup and returns `false` when upload fails.
+7. Tests cover app navigation, feature behavior, shared logic, and uploader requests under `test/`.
+
+## Simplified Folder Map
+```text
+lib/                    application code
+  app/                  startup shell, state, and top-level navigation
+  contact/              Contact submission and Inquiries CSV fetching
+  features/             tab-level UI and feature controllers
+  shared/               reusable card UI and shuffle logic
+  app_data_uploader.dart explicit app metadata upload helper
+
+test/                   automated widget, logic, and HTTP mock tests
+assets/                 app images and store artwork
+store_listing/          Google Play descriptions
+scripts/                build/version helpers and documentation audit
+android/, ios/, web/, windows/, macos/, linux/  platform host projects
+```
+
+Runtime internet requests are limited to Contact submission and Inquiries CSV loading unless the app explicitly calls `uploadCurrentAppData()`. Shuffle, card, challenge, and Black Jack features operate locally; internet-backed flows remain unchanged.
 
 ## Project Layout
 The folders above are the simplified map. `android/`, `ios/`, `web/`, `windows/`, `macos/`, and `linux/` contain Flutter platform host projects. `scripts/` provides release and maintenance helpers; `store_listing/` holds publishing copy.
+
 
 
 
