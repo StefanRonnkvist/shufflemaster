@@ -10,6 +10,7 @@ import '../features/help/help_page.dart';
 import '../features/information/information_page.dart';
 import '../shared/card_table_surface.dart';
 import '../shared/cards/card_back.dart';
+import '../shared/widgets/privacy_policy_tab.dart';
 
 class HomeTabsPage extends StatelessWidget {
   const HomeTabsPage({
@@ -75,6 +76,15 @@ class HomeTabsPage extends StatelessWidget {
             child: SizedBox.expand(),
           ),
           title: const Text('Shuffle Master'),
+          actions: [
+            Builder(
+              builder: (BuildContext buttonContext) => IconButton(
+                tooltip: 'Privacy Policy',
+                icon: const Icon(Icons.privacy_tip_outlined),
+                onPressed: () => showPrivacyPolicy(buttonContext),
+              ),
+            ),
+          ],
           bottom: PreferredSize(
             preferredSize: const Size.fromHeight(kTextTabBarHeight),
             child: LayoutBuilder(

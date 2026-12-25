@@ -138,7 +138,9 @@
       "label": "Build Release MSIX",
       "type": "shell",
       "command": "dart run msix:create --build-windows=false --install-certificate=false",
-      "dependsOn": [],
+      "dependsOn": [
+        "Build Release Windows"
+      ],
       "group": "build",
       "presentation": {
         "reveal": "always",
@@ -149,7 +151,7 @@
     {
       "label": "Flutter: Fix Apple Ephemeral Packages",
       "type": "shell",
-      "command": "pwsh",
+      "command": "powershell",
       "args": [
         "-NoProfile",
         "-ExecutionPolicy",
@@ -161,9 +163,20 @@
       "problemMatcher": []
     },
     {
+      "label": "Prepare Release Build",
+      "detail": "Runs both pwsh-dependent release prerequisites (version bump, Apple ephemeral cleanup), now that every task uses powershell instead of the missing pwsh host.",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Flutter: Version Bump",
+        "Flutter: Fix Apple Ephemeral Packages"
+      ],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
       "label": "Flutter: Version Bump",
       "type": "shell",
-      "command": "pwsh",
+      "command": "powershell",
       "args": [
         "-NoProfile",
         "-ExecutionPolicy",
@@ -179,7 +192,7 @@
       "label": "Docs: Audit Store Listing, Help and README",
       "detail": "Checks that store_listing/, the Help tab and README.md describe the app it ships from.",
       "type": "shell",
-      "command": "pwsh",
+      "command": "powershell",
       "args": [
         "-NoProfile",
         "-ExecutionPolicy",
@@ -198,7 +211,7 @@
     {
       "label": "Git: Commit and Push All",
       "type": "shell",
-      "command": "pwsh",
+      "command": "powershell",
       "args": [
         "-NoProfile",
         "-ExecutionPolicy",

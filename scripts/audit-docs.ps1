@@ -35,7 +35,13 @@ $fullPath = Get-RequiredFile 'store_listing/google_play_full_description.txt'
 $helpPath = Get-RequiredFile 'lib/features/help/help_page.dart'
 $controlTabsPath = Get-RequiredFile 'lib/app/home_tabs_page.dart'
 
+$metadataPath = Join-Path $root 'lib/app/app_metadata.dart'
+if (-not (Test-Path $metadataPath)) {
+    throw "lib/app/app_metadata.dart was not found at $metadataPath"
+}
+
 $pubspec = Get-Content -Path $pubspecPath -Raw
+$metadata = Get-Content -Path $metadataPath -Raw
 $readme = Get-Content -Path $readmePath -Raw
 $short = Get-Content -Path $shortPath -Raw
 $full = Get-Content -Path $fullPath -Raw
@@ -55,8 +61,10 @@ function Add-Check([string]$name, [bool]$passed, [string]$detail) {
 
 # --- The app's own facts, read from source -----------------------------------
 
-if ($pubspec -match '(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+)\s*$') {
-    $appVersion = $Matches[1]
+if ($pubspec -match '(?m)^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$') {
+    $appVersionName = $Matches[1]
+    $appBuildNumber = $Matches[2]
+    $appVersion = "$appVersionName+$appBuildNumber"
 } else {
     throw 'Could not read the version from pubspec.yaml'
 }
@@ -120,6 +128,19 @@ $helpSectionTitles = [regex]::Matches($help, "title:\s*'(?<title>[^']+)'") |
 Add-Check -name 'Help tab has guidance sections' -passed ($helpSectionTitles.Count -ge 8) -detail (
     "$($helpSectionTitles.Count) sections: $($helpSectionTitles -join '; ')"
 )
+
+# --- 4b. app_metadata.dart appVersion stays in step with pubspec.yaml -------
+
+$metadataVersion = [regex]::Match($metadata, "appVersion\s*=\s*'(?<value>[^']*)'")
+$metadataVersionValue = if ($metadataVersion.Success) { $metadataVersion.Groups['value'].Value } else { '(missing)' }
+Add-Check -name 'app_metadata.dart matches pubspec.yaml' `
+    -passed ($metadataVersion.Success -and $metadataVersionValue -eq $appVersionName) `
+    -detail "pubspec $appVersionName, app_metadata $metadataVersionValue"
+$metadataBuild = [regex]::Match($metadata, "appBuildNumber\s*=\s*'(?<value>[^']*)'")
+$metadataBuildValue = if ($metadataBuild.Success) { $metadataBuild.Groups['value'].Value } else { '(missing)' }
+Add-Check -name 'app_metadata.dart build number matches pubspec.yaml' `
+    -passed ($metadataBuild.Success -and $metadataBuildValue -eq $appBuildNumber) `
+    -detail "pubspec build $appBuildNumber, app_metadata $metadataBuildValue"
 
 # --- 5. The README names the store listing folder and the version ------------
 

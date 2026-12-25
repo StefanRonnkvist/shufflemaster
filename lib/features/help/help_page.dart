@@ -90,13 +90,23 @@ class HelpPage extends StatelessWidget {
     ),
     (
       icon: Icons.cloud_upload_outlined,
-      title: 'App Data Upload',
+      title: 'Startup App-Data Report',
       description:
-          'A separate app-data function can send the app name, package name, '
-          'version, developer, and current date to its configured endpoint. '
-          'It is not part of normal startup and is not called automatically. '
-          'Like Contact and Inquiries, it needs an internet connection and '
-          'can fail when its server is unavailable.',
+          'On startup, the app uploads only its app name, package name, '
+          'developer name, and build date to stefanronnkvist.com, which keeps '
+          'one public row per app in its app-data list. The report can also be '
+          'sent from code with uploadCurrentAppData(). It never sends card or '
+          'game data, and it does not delay launch; if the report fails, the '
+          'app still starts normally and tries again on the next launch.',
+    ),
+    (
+      icon: Icons.privacy_tip_outlined,
+      title: 'Privacy Policy',
+      description:
+          'Tap the shield icon in the top bar to display the Privacy Policy '
+          'inside the app, with no network request. The dialog shows the '
+          'programmer, package name, version, and date updated, and can be '
+          'closed to return to the tab you were on.',
     ),
     (
       icon: Icons.help_outline,
@@ -130,6 +140,7 @@ class HelpPage extends StatelessWidget {
                   Text(
                     'Tap a tab or swipe between pages. If all nine labels do '
                     'not fit, scroll the tab bar horizontally to reach them. '
+                    'Tap the shield icon in the top bar for the Privacy Policy. '
                     'Card browsing, shuffling, the challenge, and Black Jack '
                     'work offline. Contact and Inquiries need internet '
                     'access. The separate app-data upload function is not '

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../app/app_metadata.dart';
+
 class SubmissionsCsvPage extends StatefulWidget {
   const SubmissionsCsvPage({
     super.key,
@@ -104,7 +106,7 @@ class _SubmissionsCsvCardsViewState extends State<SubmissionsCsvCardsView> {
     final String detectedApp = packageInfo.packageName.trim().toLowerCase();
     final String currentApp = detectedApp.isNotEmpty
         ? detectedApp
-        : 'com.stefanronnkvist.paid.shufflemaster';
+        : appPackageName;
 
     final List<List<String>> filteredRows = normalizedRows
         .where((List<String> row) {

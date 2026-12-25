@@ -1,6 +1,6 @@
 Shuffle Master is an interactive card app for exploring perfect Faro shuffles, simulating binary shuffle sequences, predicting card positions, and playing five-hand Black Jack with Faro-ordered decks.
 
-A perfect Faro shuffle interlaces equal halves of a 52-card deck in a precise, deterministic pattern—it does not randomize the cards. Browse the deck, learn shuffle cycles, try the challenge, and play Black Jack offline. Contact and Inquiries use an internet connection. A separate optional app-data upload function sends app identity and version details only when explicitly called; it does not run at startup.
+A perfect Faro shuffle interlaces equal halves of a 52-card deck in a precise, deterministic pattern—it does not randomize the cards. Browse the deck, learn shuffle cycles, try the challenge, and play Black Jack offline. Contact and Inquiries use an internet connection. On startup, the app posts only its app name, package name, developer name, and build date to the developer website.
 
 VISUALIZE PERFECT FARO SHUFFLES
 
@@ -28,7 +28,7 @@ Browse the full 52-card deck grouped by suit, and choose from 10 distinct card-b
 
 NAVIGATION AND ONLINE TOOLS
 
-Nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, and Help. Contact submits the details you enter and displayed app diagnostics; Inquiries downloads submissions filtered to this app. Both require internet access. The separate optional app-data upload sends app identity, version, developer, and date only when explicitly called. Help explains each tab. Card browsing, shuffle tools, the challenge, and Black Jack work offline.
+Nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, and Help. Contact submits the details you enter and displayed app diagnostics; Inquiries downloads submissions filtered to this app. Both require internet access. On startup, the app posts only its app name, package name, developer name, and build date to the developer website, which keeps a public app-data list with one row per app. Help explains each tab. The shield button in the top bar opens the Privacy Policy inside the app, with no network request: it shows the programmer, package name, version, and date updated, and can be closed to return to the tab you were on. Card browsing, shuffle tools, the challenge, and Black Jack work offline.
 
 KEY FEATURES
 
@@ -38,4 +38,4 @@ KEY FEATURES
 - Interactive 52-card position challenge
 - 5-hand Black Jack with persistent state and dealer logic
 - 10 selectable card backs
-- Built-in Help; optional app-data upload is not automatic
+- Built-in Help and an in-app Privacy Policy; the app posts only app name, package name, developer, and build date on startup

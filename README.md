@@ -1,5 +1,5 @@
 # Shuffle Master
-Shuffle Master is a Flutter app for exploring a standard 52-card deck, learning deterministic Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack. Card browsing, shuffle calculations, the challenge, and Black Jack run locally. Contact and Inquiries require an internet connection. An optional app-data uploader can send app identity and version metadata when explicitly called; it is not triggered at startup.
+Shuffle Master is a Flutter app for exploring a standard 52-card deck, learning deterministic Faro shuffles, emulating six-bit shuffle sequences, testing card-position predictions, and playing five-hand Black Jack. Card browsing, shuffle calculations, the challenge, and Black Jack run locally. Contact and Inquiries require an internet connection. On startup, the app posts only its app name, package name, developer name, and build date to `https://stefanronnkvist.com/appdata.php`, which keeps one public row per app in [`appdata.csv`](https://stefanronnkvist.com/appdata.csv). The same request is available as `uploadCurrentAppData()` in `lib/services/app_data_reporter.dart`; it returns `false` on any failure and never throws.
 
 ## What you can do
 - Browse the complete 52-card deck grouped by suit and choose from 10 persistent card-back designs.
@@ -8,6 +8,7 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, learning 
 - Set a Faro Challenge shuffle and predict where a card lands among 52 positions.
 - Play five hands of Black Jack against the dealer using an In, Out, or Binary ordered deck. Game state is saved locally.
 - Contact the developer or view inquiries filtered to this app (internet required).
+- Open the in-app Privacy Policy from the shield button in the top bar.
 
 ## Tabs
 - **Card Backs** — select a card-back design, remembered between sessions.
@@ -20,7 +21,9 @@ Shuffle Master is a Flutter app for exploring a standard 52-card deck, learning 
 - **Information** — Contact submits the information you provide and displayed app diagnostics; Inquiries downloads and filters the hosted submissions CSV. Both need internet access.
 - **Help** — in-app guidance for all tabs and online features.
 
-When labels do not fit, the tab bar scrolls horizontally. Faro shuffling, browsing, the challenge, and Black Jack do not need internet access. Contact and Inquiries retain their configured online requests. The separate `uploadCurrentAppData()` helper sends app identity/version details to its configured endpoint only when explicitly called.
+**Privacy Policy** is not a tab: tap the shield icon in the top bar to open the policy in a dialog. It shows the programmer, package name, version, and date updated, and needs no network connection.
+
+When labels do not fit, the tab bar scrolls horizontally. Faro shuffling, browsing, the challenge, and Black Jack do not need internet access. Contact and Inquiries retain their configured online requests. On startup, the app posts only its app name, package name, developer name, and build date to `https://stefanronnkvist.com/appdata.php`, which keeps one public row per app in [`appdata.csv`](https://stefanronnkvist.com/appdata.csv). The same request is available as `uploadCurrentAppData()` in `lib/services/app_data_reporter.dart`; it returns `false` on any failure and never throws.
 
 ## Shuffle and game rules
 An out-Faro interlaces equal deck halves while leaving the original top and bottom cards in place; 8 out-shuffles restore a 52-card deck. An in-Faro starts with the lower half and moves the original top card to position 2; its cycle returns to the original order after 52 shuffles. Binary mode processes place values 32, 16, 8, 4, 2, and 1; places above the chosen value are ignored, and zero leaves the deck unchanged.
@@ -32,7 +35,6 @@ Black Jack deals two cards round-robin to five players and the dealer. Player tu
 lib/
   main.dart                     Flutter entry point
   app/                          startup, app shell, and top-level navigation
-  contact/                      Contact form and online inquiries CSV reader
   features/                     tab UIs and feature-specific state
     binary_shuffle/             six-bit sequence UI
     black_jack/                 game UI and persisted state model
@@ -40,9 +42,11 @@ lib/
     deck/                       standard deck browser
     faro/                         Faro controls, animation, and challenge
     help/                         in-app Help content
-    information/                  Contact and Inquiries tab composition
-  shared/                       reusable card widgets and Faro logic
-  app_data_uploader.dart          optional explicit app metadata upload
+    information/                  Contact and Inquiries tab, Contact form, and CSV reader
+  shared/                       reusable card widgets, Faro logic, and shared widgets
+    widgets/                      animated deck, binary selectors, privacy policy
+  services/                     startup app-data reporting (uploadCurrentAppData)
+  app/app_metadata.dart         app id, name, developer, version, build number, build date
 
 test/                            widget, logic, and HTTP-mock tests
 assets/                          app artwork
@@ -51,7 +55,7 @@ scripts/                         build, version, cleanup, and docs-audit helpers
 android/ ios/ web/ windows/ macos/ linux/   Flutter platform projects
 ```
 
-Runtime web requests are localized to Contact submission and Inquiries CSV loading, plus the optional uploader if called. These existing requests and endpoints are intentionally retained.
+Runtime web requests are limited to Contact submission (`contact.php`), Inquiries CSV loading (`submissions.csv`), and the startup app-data report (`appdata.php`). No other network requests are made.
 
 ## Requirements and setup
 Install Flutter with the Dart SDK version supported by `pubspec.yaml` (currently `^3.13.2`), then run:
@@ -82,6 +86,11 @@ flutter build windows --release
 
 The `scripts/build-release.ps1` helper supports `apk`, `appbundle`, and `msix` targets. Google Play copy is in `store_listing/google_play_short_description.txt` (80-character limit) and `store_listing/google_play_full_description.txt` (4,000-character limit).
 
-The current app version is `0.1.38+39` in `pubspec.yaml`; the Windows `msix_version` is `0.1.38.39`. `scripts/bump-version.ps1` updates both formats.
+The current app version is `0.1.45+46` in `pubspec.yaml`; the Windows `msix_version` is `0.1.45.46`. `scripts/bump-version.ps1` updates both formats plus the `appVersion` and `appBuildNumber` constants in `lib/app/app_metadata.dart`.
+
+
+
+
+
 
 

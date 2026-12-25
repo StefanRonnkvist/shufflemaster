@@ -56,6 +56,30 @@ if (-not $msixUpdated) {
 
 Set-Content -Path $pubspecPath -Value ($lines -join [Environment]::NewLine)
 
+# Keep the Dart-side copy of the version in step (shown in the Privacy Policy).
+$metadataPath = Join-Path $root 'lib\app\app_metadata.dart'
+if (Test-Path $metadataPath) {
+    $metadata = Get-Content -Path $metadataPath -Raw
+    $appVersionPattern = "(?m)^const\s+String\s+appVersion\s*=\s*'[^']*';"
+    if ($metadata -notmatch $appVersionPattern) {
+        throw "Could not find the appVersion constant in $metadataPath"
+    }
+    $updatedMetadata = [regex]::Replace(
+        $metadata,
+        'const\s+String\s+appVersion\s*=\s*''[^'']*'';',
+        "const String appVersion = '$major.$minor.$newPatch';"
+    )
+    if ($updatedMetadata -notmatch 'const\s+String\s+appBuildNumber\s*=') {
+        throw "Could not find the appBuildNumber constant in $metadataPath"
+    }
+    $updatedMetadata = [regex]::Replace(
+        $updatedMetadata,
+        'const\s+String\s+appBuildNumber\s*=\s*''[^'']*'';',
+        "const String appBuildNumber = '$build';"
+    )
+    Set-Content -Path $metadataPath -Value $updatedMetadata -NoNewline
+}
+
 $androidPropsPath = Join-Path $root 'android/local.properties'
 if (Test-Path $androidPropsPath) {
     $androidLines = Get-Content -Path $androidPropsPath
@@ -91,7 +115,11 @@ $msixVersion = "$major.$minor.$newPatch.$build"
 $readmePath = Join-Path $root 'README.md'
 if (Test-Path $readmePath) {
     $readme = Get-Content -Path $readmePath -Raw
-    $readme = $readme -replace 'The app version is `[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+`', "The app version is ``$major.$minor.$newPatch+$build``"
+    # The README phrases this as "The current app version is `x.y.z+n`" and
+    # "the Windows `msix_version` is `x.y.z.n`"; accept the optional "current"
+    # and any msix_version wording so the audit stays in step after a bump.
+    $readme = $readme -replace '(The (?:current )?app version is )`[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+`', "`$1``$major.$minor.$newPatch+$build``"
+    $readme = $readme -replace '(msix_version` is )`[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+`', "`$1``$msixVersion``"
     $readme = $readme -replace 'follows the `[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+` form', "follows the ``$msixVersion`` form"
     Set-Content -Path $readmePath -Value $readme
 }
@@ -106,7 +134,7 @@ if (-not $NoGit) {
     if ($LASTEXITCODE -eq 0 -and $gitRoot) {
         $gitStatus = git -C $root status --short
         if ($gitStatus) {
-            git -C $root add pubspec.yaml android/local.properties README.md
+            git -C $root add pubspec.yaml android/local.properties lib/app/app_metadata.dart README.md
             if ($LASTEXITCODE -eq 0) {
                 git -C $root commit -m "Bump app version to $major.$minor.$newPatch+$build" --no-verify
             }

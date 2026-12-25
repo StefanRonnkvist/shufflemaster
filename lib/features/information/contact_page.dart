@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import '../../app/app_metadata.dart';
+
 /// Creates a contact form targeting [serverUrl].
 ///
 /// The `contact.php` path is appended when absent. Throws [ArgumentError] when
@@ -147,18 +149,18 @@ class _ContactPageState extends State<ContactPage> {
         return;
       }
 
-      final resolvedPackage = packageInfo.packageName.trim().isNotEmpty
+      final String resolvedPackage = packageInfo.packageName.trim().isNotEmpty
           ? packageInfo.packageName.trim()
-          : 'com.stefanronnkvist.paid.shufflemaster';
+          : appPackageName;
 
       setState(() {
         _packageName = resolvedPackage;
         _appVersion = packageInfo.version.trim().isNotEmpty
             ? packageInfo.version.trim()
-            : '0.1.33';
+            : appVersion;
         _buildNumber = packageInfo.buildNumber.trim().isNotEmpty
             ? packageInfo.buildNumber.trim()
-            : '34';
+            : appBuildNumber;
         _packageController.text = resolvedPackage;
         _packageDetectionFailed = false;
       });
