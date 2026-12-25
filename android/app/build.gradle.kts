@@ -45,7 +45,16 @@ android {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
+                // Resolve relative paths from android/ (where key.properties
+                // lives) and accept absolute paths such as C:\...\key.jks.
+                val keystorePath = (keystoreProperties["storeFile"] as String)
+                    .replace('\\', '/')
+                    .trim()
+                storeFile = if (keystorePath.length >= 2 && keystorePath[1] == ':') {
+                    File(keystorePath)
+                } else {
+                    rootProject.file(keystorePath)
+                }
                 storePassword = keystoreProperties["storePassword"] as String
             }
         }
