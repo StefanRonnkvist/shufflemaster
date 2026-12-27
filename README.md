@@ -86,7 +86,8 @@ flutter build windows --release
 
 The `scripts/build-release.ps1` helper supports `apk`, `appbundle`, and `msix` targets. Google Play copy is in `store_listing/google_play_short_description.txt` (80-character limit) and `store_listing/google_play_full_description.txt` (4,000-character limit).
 
-The current app version is `0.1.47+48` in `pubspec.yaml`; the Windows `msix_version` is `0.1.47.48`. `scripts/bump-version.ps1` updates both formats plus the `appVersion` and `appBuildNumber` constants in `lib/app/app_metadata.dart`.
+The current app version is `0.1.48+49` in `pubspec.yaml`; the Windows `msix_version` is `0.1.48.49`. `scripts/bump-version.ps1` updates both formats plus the `appVersion` and `appBuildNumber` constants in `lib/app/app_metadata.dart`.
+
 
 
 

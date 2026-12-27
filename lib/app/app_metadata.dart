@@ -12,10 +12,10 @@ const String appDeveloper = 'Stefan Ronnkvist';
 
 /// Version as published (keep in sync with `pubspec.yaml`; maintained by
 /// `scripts/bump-version.ps1`).
-const String appVersion = '0.1.47';
+const String appVersion = '0.1.48';
 
 /// Build number of [appVersion] (the `+N` part of `pubspec.yaml`'s version).
-const String appBuildNumber = '48';
+const String appBuildNumber = '49';
 
 /// Returns a full reverse-DNS id, rejecting placeholders such as com.example.*.
 String resolveFullPackageName(String candidate) {
