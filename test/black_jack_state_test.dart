@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shufflemaster/features/black_jack/black_jack_state.dart';
+import 'package:shufflemaster/black_jack_state.dart';
 
 void main() {
   test('round-trips a complete game snapshot', () {

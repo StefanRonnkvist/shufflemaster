@@ -12,7 +12,7 @@ Advance manually or run shuffles automatically at 1-second intervals. Animated c
 
 LEARN BINARY SHUFFLE SEQUENCES
 
-Enter values from 0 to 51 to see six-bit binary sequences translated into Faro shuffles (0 for out-shuffle, 1 for in-shuffle; higher unused places are ignored). Use the Emulate mode to watch the top card's deterministic journey through the deck.
+Enter values from 0 to 51, or tap the place values 32-1, to see a six-bit binary sequence translated into Faro shuffles (0 for out-shuffle, 1 for in-shuffle; higher unused places are ignored). Use Emulate to watch the top card's deterministic journey through the deck.
 
 TAKE THE FARO CHALLENGE
 
@@ -24,11 +24,11 @@ Configure an In (1-52), Out (1-8), or Binary (1-51) deck, then deal two cards ea
 
 CUSTOMIZE AND EXPLORE
 
-Browse the full 52-card deck grouped by suit, and choose from 10 distinct card-back designs that persist across sessions.
+Browse the full 52-card deck face up and grouped by suit, and choose from 10 distinct card-back designs that persist across sessions.
 
 NAVIGATION AND ONLINE TOOLS
 
-Nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, and Help. Contact submits the details you enter and displayed app diagnostics; Inquiries downloads submissions filtered to this app. Both require internet access. On startup, the app posts only its app name, package name, developer name, and build date to the developer website, which keeps a public app-data list with one row per app. Help explains each tab. The shield button in the top bar opens the Privacy Policy inside the app, with no network request: it shows the programmer, package name, version, and date updated, and can be closed to return to the tab you were on. Card browsing, shuffle tools, the challenge, and Black Jack work offline.
+Nine tabs: Card Backs, Card Deck, Out-Faro Shuffle, In-Faro Shuffle, Binary Shuffle, Faro Challenge, Black Jack, Information, and Help. Contact submits the name, return email, question, and the app information box shown on the form; Inquiries downloads submissions filtered to this app, without names or email addresses. Both require internet access. On startup, the app posts only its app name, package name, developer name, and build date to the developer website, which keeps a public app-data list with one row per app. Help explains each tab. The shield button in the top bar opens the Privacy Policy inside the app, with no network request: it shows the programmer, package name, version, and date updated, and can be closed to return to the tab you were on. Card browsing, shuffle tools, the challenge, and Black Jack work offline.
 
 KEY FEATURES
 

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shufflemaster/features/black_jack/black_jack_page.dart';
-import 'package:shufflemaster/features/black_jack/black_jack_state.dart';
-import 'package:shufflemaster/shared/cards/card_back.dart';
+import 'package:shufflemaster/black_jack_page.dart';
+import 'package:shufflemaster/black_jack_state.dart';
+import 'package:shufflemaster/card_back.dart';
 
 void main() {
   Widget buildPage(BlackJackStateStore stateStore) {

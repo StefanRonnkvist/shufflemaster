@@ -5,7 +5,7 @@ param(
 # Audits the user-facing documentation against the app it describes:
 #   store_listing/google_play_short_description.txt
 #   store_listing/google_play_full_description.txt
-#   lib/features/help/help_page.dart  (the in-app Help tab)
+#   lib/help_page.dart  (the in-app Help tab)
 #   README.md
 #
 # The facts are read out of the source so the docs can never quietly drift from
@@ -32,8 +32,8 @@ $pubspecPath = Get-RequiredFile 'pubspec.yaml'
 $readmePath = Get-RequiredFile 'README.md'
 $shortPath = Get-RequiredFile 'store_listing/google_play_short_description.txt'
 $fullPath = Get-RequiredFile 'store_listing/google_play_full_description.txt'
-$helpPath = Get-RequiredFile 'lib/features/help/help_page.dart'
-$controlTabsPath = Get-RequiredFile 'lib/app/home_tabs_page.dart'
+$helpPath = Get-RequiredFile 'lib/help_page.dart'
+$controlTabsPath = Get-RequiredFile 'lib/home_tabs_page.dart'
 
 $metadataPath = Join-Path $root 'lib/app/app_metadata.dart'
 if (-not (Test-Path $metadataPath)) {

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:playing_cards/playing_cards.dart';
 
-import '../../shared/deck/faro_shuffle.dart';
-import '../../shared/widgets/animated_shuffle_deck.dart';
+import 'animated_shuffle_deck.dart';
+import 'faro_shuffle.dart';
 
 class VerticalGroupedCardDeck extends StatefulWidget {
   const VerticalGroupedCardDeck({this.secondHalfFirst = false, super.key});

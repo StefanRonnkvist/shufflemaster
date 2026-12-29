@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shufflemaster/features/faro/face_down_deck.dart';
-import 'package:shufflemaster/shared/cards/card_back.dart';
+import 'package:shufflemaster/card_back.dart';
+import 'package:shufflemaster/face_down_deck.dart';
 
 void main() {
   testWidgets('binary mode replaces count field with binary selectors', (

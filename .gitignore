@@ -33,6 +33,18 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Flutter web build output must never be committed into the web/ source folder.
+# (It is copied into build/web after compiling and would overwrite the fresh build.)
+/web/main.dart.js
+/web/flutter.js
+/web/flutter.js.map
+/web/flutter_bootstrap.js
+/web/flutter_service_worker.js
+/web/version.json
+/web/.last_build_id
+/web/assets/
+/web/canvaskit/
+
 # Symbolication related
 app.*.symbols
 

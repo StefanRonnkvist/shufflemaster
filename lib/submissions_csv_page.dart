@@ -4,33 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../app/app_metadata.dart';
-
-class SubmissionsCsvPage extends StatefulWidget {
-  const SubmissionsCsvPage({
-    super.key,
-    this.csvUrl = 'https://stefanronnkvist.com/submissions.csv',
-    this.showAppBar = true,
-  });
-
-  final String csvUrl;
-  final bool showAppBar;
-
-  @override
-  State<SubmissionsCsvPage> createState() => _SubmissionsCsvPageState();
-}
-
-class _SubmissionsCsvPageState extends State<SubmissionsCsvPage> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: widget.showAppBar
-          ? AppBar(title: const Text('Submissions CSV'))
-          : null,
-      body: SubmissionsCsvCardsView(csvUrl: widget.csvUrl),
-    );
-  }
-}
+import 'app/app_metadata.dart';
 
 class SubmissionsCsvCardsView extends StatefulWidget {
   const SubmissionsCsvCardsView({

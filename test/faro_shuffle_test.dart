@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shufflemaster/shared/deck/faro_shuffle.dart';
+import 'package:shufflemaster/faro_shuffle.dart';
 
 void main() {
   group('faroShuffle', () {

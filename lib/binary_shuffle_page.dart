@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:playing_cards/playing_cards.dart';
 
-import '../../shared/deck/faro_shuffle.dart';
-import '../../shared/widgets/animated_shuffle_deck.dart';
-import '../../shared/widgets/binary_shuffle_selectors.dart';
+import 'animated_shuffle_deck.dart';
+import 'binary_shuffle_selectors.dart';
+import 'faro_shuffle.dart';
 
 class BinaryShufflePage extends StatefulWidget {
   const BinaryShufflePage({super.key});

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../shared/card_table_surface.dart';
+import 'card_table_surface.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

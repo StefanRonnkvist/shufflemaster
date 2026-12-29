@@ -4,10 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:playing_cards/playing_cards.dart';
 
-import '../../shared/cards/card_back.dart';
-import '../../shared/deck/faro_shuffle.dart';
-import '../../shared/widgets/binary_shuffle_selectors.dart';
+import 'binary_shuffle_selectors.dart';
 import 'black_jack_state.dart';
+import 'card_back.dart';
+import 'faro_shuffle.dart';
 
 class BlackJackPage extends StatefulWidget {
   const BlackJackPage({

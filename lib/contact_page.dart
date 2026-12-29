@@ -5,46 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
-import '../../app/app_metadata.dart';
-
-/// Creates a contact form targeting [serverUrl].
-///
-/// The `contact.php` path is appended when absent. Throws [ArgumentError] when
-/// the URL has no scheme or authority.
-Widget createContactPage({
-  required String serverUrl,
-  Map<String, String> headers = const {},
-}) {
-  final Uri? serverUri = Uri.tryParse(serverUrl);
-
-  if (serverUri == null || !serverUri.hasScheme || !serverUri.hasAuthority) {
-    throw ArgumentError.value(
-      serverUrl,
-      'serverUrl',
-      'A valid server URL is required.',
-    );
-  }
-
-  return ContactPage(
-    serverUri: _buildContactEndpoint(serverUri),
-    additionalHeaders: headers,
-  );
-}
-
-/// Resolves [baseUri] to the contact script without duplicating its final path.
-Uri _buildContactEndpoint(Uri baseUri) {
-  final List<String> baseSegments = baseUri.pathSegments
-      .where((String segment) => segment.isNotEmpty)
-      .toList(growable: true);
-
-  if (baseSegments.isNotEmpty && baseSegments.last == 'contact.php') {
-    return baseUri;
-  }
-
-  baseSegments.add('contact.php');
-
-  return baseUri.replace(pathSegments: baseSegments);
-}
+import 'app/app_metadata.dart';
 
 class ContactPage extends StatefulWidget {
   const ContactPage({
@@ -186,7 +147,6 @@ class _ContactPageState extends State<ContactPage> {
 
     final FormState? form = _formKey.currentState;
 
-    /// Produces a status-and-body summary for display in the response panel.
     if (form == null || !form.validate()) {
       return;
     }

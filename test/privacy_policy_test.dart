@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shufflemaster/app/app_metadata.dart';
-import 'package:shufflemaster/app/home_tabs_page.dart';
-import 'package:shufflemaster/shared/widgets/privacy_policy_tab.dart';
+import 'package:shufflemaster/home_tabs_page.dart';
+import 'package:shufflemaster/privacy_policy_tab.dart';
 
 void main() {
   Future<void> pumpHomeTabs(WidgetTester tester) async {

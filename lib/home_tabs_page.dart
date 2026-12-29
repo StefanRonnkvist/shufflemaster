@@ -1,16 +1,16 @@
 ﻿import 'package:material_ui/material_ui.dart';
 
-import '../features/binary_shuffle/binary_shuffle_page.dart';
-import '../features/black_jack/black_jack_page.dart';
-import '../features/card_backs/card_back_selector.dart';
-import '../features/deck/grouped_card_deck.dart';
-import '../features/faro/face_down_deck.dart';
-import '../features/faro/vertical_grouped_card_deck.dart';
-import '../features/help/help_page.dart';
-import '../features/information/information_page.dart';
-import '../shared/card_table_surface.dart';
-import '../shared/cards/card_back.dart';
-import '../shared/widgets/privacy_policy_tab.dart';
+import 'binary_shuffle_page.dart';
+import 'black_jack_page.dart';
+import 'card_back.dart';
+import 'card_back_selector.dart';
+import 'card_table_surface.dart';
+import 'face_down_deck.dart';
+import 'grouped_card_deck.dart';
+import 'help_page.dart';
+import 'information_page.dart';
+import 'privacy_policy_tab.dart';
+import 'vertical_grouped_card_deck.dart';
 
 class HomeTabsPage extends StatelessWidget {
   const HomeTabsPage({

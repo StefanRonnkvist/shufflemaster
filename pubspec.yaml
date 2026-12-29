@@ -1,8 +1,11 @@
 name: shufflemaster
 description: "Explore a 52-card deck, learn perfect Faro shuffles, test card predictions, and play five-hand Black Jack."
 publish_to: 'none'
-version: 0.1.48+49
+# App version + build number; bump with scripts/bump-version.ps1
+# (also read by scripts/audit-docs.ps1).
+version: 0.1.49+50
 
+# Dart SDK constraint: the toolchain that compiles this app.
 environment:
   sdk: ^3.13.2
 
@@ -24,8 +27,10 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    # Splash artwork (lib/app/splash_screen.dart).
     - assets/play_store_512.png
-    - web/icons/icon-512.png
 
+# Windows MSIX packaging (dart run msix:create); version is the app version
+# with the build number as the fourth part.
 msix_config:
-  msix_version: 0.1.48.49
+  msix_version: 0.1.49.50

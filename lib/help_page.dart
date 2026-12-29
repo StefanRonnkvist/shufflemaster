@@ -18,8 +18,8 @@ class HelpPage extends StatelessWidget {
       icon: Icons.view_carousel_outlined,
       title: 'Card Deck',
       description:
-          'Browse all 52 cards in a standard deck, grouped by suit for quick '
-          'reference.',
+          'Browse all 52 cards face up in a standard deck, grouped by suit '
+          '(Spades, Hearts, Diamonds, and Clubs) for quick reference.',
     ),
     (
       icon: Icons.shuffle,
@@ -28,9 +28,10 @@ class HelpPage extends StatelessWidget {
           'A perfect out-Faro deterministically interlaces the two equal halves '
           'rather than randomly mixing them, while keeping the original top and '
           'bottom cards in place. Tap Shuffle for one step, Auto Increment to '
-          'shuffle once per second, or Reset to restore the original deck. Auto '
-          'Increment stops at the end of the cycle; the counter returns to 0 '
-          'when the deck returns to its original order after eight out-shuffles.',
+          'shuffle once per second, or Reset to restore the original deck. The '
+          'counter returns to 0 when the deck returns to its original order '
+          'after eight out-shuffles, and Auto Increment stops at the end of '
+          'the cycle.',
     ),
     (
       icon: Icons.swap_vert,
@@ -51,8 +52,9 @@ class HelpPage extends StatelessWidget {
           'Enter a value from 0 to 51 to make a six-bit sequence with place '
           'values 32, 16, 8, 4, 2, and 1. Each processed 0 performs an Out '
           'shuffle and each 1 performs an In shuffle. Places above the selected '
-          'value are ignored. Select Emulate to watch the steps and track the '
-          'original top card. A value of 0 leaves the deck unchanged.',
+          'value are ignored. Tap a place value to flip its bit, or select '
+          'Emulate to watch the steps and track the original top card. A value '
+          'of 0 leaves the deck unchanged.',
     ),
     (
       icon: Icons.layers_outlined,
@@ -62,7 +64,8 @@ class HelpPage extends StatelessWidget {
           'card will land in the resulting deck. The deck has 52 numbered '
           'positions. Tap any face-down card to reveal it, and tap again to '
           'hide it. Changing the shuffle mode or value hides all revealed cards '
-          'and recalculates the deck order.',
+          'and recalculates the deck order. Cards are drawn with the Card Backs '
+          'design you picked.',
     ),
     (
       icon: Icons.casino_outlined,
@@ -82,11 +85,13 @@ class HelpPage extends StatelessWidget {
       icon: Icons.info_outline,
       title: 'Information',
       description:
-          'Contact sends the name, return email, question, and displayed app '
-          'diagnostics that you submit to the developer. Inquiries downloads '
-          'the submissions CSV and shows rows for this app, without names or '
-          'email addresses. Both views require an internet connection. Card '
-          'browsing, shuffling, the challenge, and Black Jack work locally.',
+          'Contact sends the name, return email, question, and the displayed '
+          'app information box (AAB and MSIX versions, platform, orientation, '
+          'and layout) that you submit to the developer. Inquiries downloads '
+          'the submissions CSV and shows the rows for this app (App, Version, '
+          'Series, Content, and Date Time), without names or email addresses. '
+          'Both views require an internet connection. Card browsing, shuffling, '
+          'the challenge, and Black Jack work locally.',
     ),
     (
       icon: Icons.cloud_upload_outlined,
@@ -94,10 +99,10 @@ class HelpPage extends StatelessWidget {
       description:
           'On startup, the app uploads only its app name, package name, '
           'developer name, and build date to stefanronnkvist.com, which keeps '
-          'one public row per app in its app-data list. The report can also be '
-          'sent from code with uploadCurrentAppData(). It never sends card or '
-          'game data, and it does not delay launch; if the report fails, the '
-          'app still starts normally and tries again on the next launch.',
+          'one public row per app in its app-data list. The report is made once '
+          'per launch, without waiting for it, and never sends card or game '
+          'data. If it fails, the app still starts normally and tries again on '
+          'the next launch.',
     ),
     (
       icon: Icons.privacy_tip_outlined,
@@ -111,7 +116,10 @@ class HelpPage extends StatelessWidget {
     (
       icon: Icons.help_outline,
       title: 'Help',
-      description: 'Review the purpose and controls of every tab in the app.',
+      description:
+          'Help is this list: a quick reference for every tab in the app. '
+          'Swipe between tabs or tap a tab at the top to switch; when the '
+          'labels do not fit, scroll the tab bar sideways.',
     ),
   ];
 
@@ -143,8 +151,8 @@ class HelpPage extends StatelessWidget {
                     'Tap the shield icon in the top bar for the Privacy Policy. '
                     'Card browsing, shuffling, the challenge, and Black Jack '
                     'work offline. Contact and Inquiries need internet '
-                    'access. The separate app-data upload function is not '
-                    'called automatically.',
+                    'access. On startup the app also sends a small app-data '
+                    'report (see Startup App-Data Report below).',
                   ),
                 ],
               ),
